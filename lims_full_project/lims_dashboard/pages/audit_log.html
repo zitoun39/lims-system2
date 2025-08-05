@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل العمليات - نظام LIMS مختبر تحاليل المياه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',
+                        'primary-light': '#3b82f6',
+                        'secondary': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444',
+                        'gray-light': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 right-0 z-50 w-64 bg-primary shadow-lg sidebar-transition">
+        <!-- Logo -->
+        <div class="flex items-center justify-center h-16 bg-primary-light">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fas fa-flask text-white text-2xl"></i>
+                <span class="text-white text-xl font-bold">نظام LIMS</span>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-8">
+            <div class="px-4">
+                <ul class="space-y-2">
+                    <!-- Dashboard -->
+                    <li>
+                        <a href="../dashboard.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tachometer-alt ml-3"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+
+                    <!-- Sample Management -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            إدارة العينات
+                        </div>
+                    </li>
+                    <li>
+                        <a href="sample_form.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-plus-circle ml-3"></i>
+                            <span>تسجيل عينة جديدة</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="sample_list.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-list ml-3"></i>
+                            <span>قائمة العينات</span>
+                        </a>
+                    </li>
+
+                    <!-- Analysis -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التحاليل والنتائج
+                        </div>
+                    </li>
+                    <li>
+                        <a href="result_entry.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-keyboard ml-3"></i>
+                            <span>إدخال النتائج</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="evaluation.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-chart-line ml-3"></i>
+                            <span>تقييم النتائج</span>
+                        </a>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التقارير والمعايير
+                        </div>
+                    </li>
+                    <li>
+                        <a href="report.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-alt ml-3"></i>
+                            <span>التقارير</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standards.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cog ml-3"></i>
+                            <span>إعداد المعايير</span>
+                        </a>
+                    </li>
+
+                    <!-- Administration -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            الإدارة
+                        </div>
+                    </li>
+                    <li>
+                        <a href="users.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-users ml-3"></i>
+                            <span>إدارة المستخدمين</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chemicals.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-vial ml-3"></i>
+                            <span>إدارة المواد الكيميائية</span>
+                        </a>
+                    </li>
+
+                    <!-- Secondary Pages -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            صفحات إضافية
+                        </div>
+                    </li>
+                    <li>
+                        <a href="water_types.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tint ml-3"></i>
+                            <span>إعداد أنواع المياه</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="audit_log.html" class="flex items-center px-4 py-3 text-white bg-primary-light rounded-lg">
+                            <i class="fas fa-history ml-3"></i>
+                            <span>سجل العمليات</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="settings.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cogs ml-3"></i>
+                            <span>إعدادات النظام</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- User Info -->
+        <div class="absolute bottom-0 w-full p-4 bg-primary-light">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-primary"></i>
+                </div>
+                <div class="mr-3">
+                    <div class="text-white text-sm font-medium">د. أحمد محمد</div>
+                    <div class="text-blue-200 text-xs">مدير المختبر</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800 mr-4">سجل العمليات</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="text-gray-500 hover:text-gray-700 relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -left-1 bg-danger text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center text-gray-700 hover:text-gray-900">
+                            <span class="ml-2">د. أحمد محمد</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-6">
+            <!-- Audit Log Section -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                        <i class="fas fa-history text-primary ml-2"></i>
+                        سجل جميع العمليات
+                    </h3>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="mb-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <input type="text" id="auditLogSearch" onkeyup="filterAuditLog()"
+                        placeholder="بحث باسم المستخدم أو نوع العملية..."
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    <select id="auditLogUserFilter" onchange="filterAuditLog()"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="all">جميع المستخدمين</option>
+                        <option value="أحمد محمد">أحمد محمد</option>
+                        <option value="فاطمة علي">فاطمة علي</option>
+                        <option value="خالد محمود">خالد محمود</option>
+                    </select>
+                    <select id="auditLogTypeFilter" onchange="filterAuditLog()"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="all">جميع أنواع العمليات</option>
+                        <option value="تسجيل عينة">تسجيل عينة</option>
+                        <option value="إدخال نتيجة">إدخال نتيجة</option>
+                        <option value="تعديل مستخدم">تعديل مستخدم</option>
+                        <option value="حذف مادة كيميائية">حذف مادة كيميائية</option>
+                        <option value="تسجيل دخول">تسجيل دخول</option>
+                    </select>
+                </div>
+
+                <!-- Audit Log Table -->
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">التاريخ والوقت</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المستخدم</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">نوع العملية</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الوصف</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="auditLogTableBody">
+                            <!-- Audit log rows will be populated here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center mt-4">
+                    <nav class="relative z-0 inline-flex shadow-sm -space-x-px" aria-label="Pagination">
+                        <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                            <span class="sr-only">Previous</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="#" aria-current="page" class="z-10 bg-primary-light border-primary text-white relative inline-flex items-center px-4 py-2 text-sm font-medium">
+                            1
+                        </a>
+                        <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            2
+                        </a>
+                        <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            3
+                        </a>
+                        <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                            <span class="sr-only">Next</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let auditLogs = [
+            { id: 1, timestamp: '2025-03-08 10:30:00', user: 'أحمد محمد', type: 'تسجيل عينة', description: 'تم تسجيل عينة مياه شرب جديدة #BR-2025-001' },
+            { id: 2, timestamp: '2025-03-08 10:35:15', user: 'فاطمة علي', type: 'إدخال نتيجة', description: 'تم إدخال نتائج تحليل العينة #BR-2025-001' },
+            { id: 3, timestamp: '2025-03-08 11:00:00', user: 'خالد محمود', type: 'تسجيل دخول', description: 'تسجيل دخول ناجح' },
+            { id: 4, timestamp: '2025-03-08 11:15:30', user: 'أحمد محمد', type: 'تعديل مستخدم', description: 'تم تعديل صلاحيات المستخدم فاطمة علي' },
+            { id: 5, timestamp: '2025-03-08 11:45:00', user: 'فاطمة علي', type: 'حذف مادة كيميائية', description: 'تم حذف مادة حمض الكبريتيك' },
+            { id: 6, timestamp: '2025-03-08 12:00:00', user: 'أحمد محمد', type: 'تسجيل عينة', description: 'تم تسجيل عينة مياه صرف جديدة #WW-2025-005' },
+        ];
+
+        function renderAuditLog() {
+            const tbody = document.getElementById('auditLogTableBody');
+            tbody.innerHTML = '';
+            const searchTerm = document.getElementById('auditLogSearch').value.toLowerCase();
+            const userFilter = document.getElementById('auditLogUserFilter').value;
+            const typeFilter = document.getElementById('auditLogTypeFilter').value;
+
+            const filteredLogs = auditLogs.filter(log => {
+                const matchesSearch = log.user.toLowerCase().includes(searchTerm) || 
+                                    log.type.toLowerCase().includes(searchTerm) ||
+                                    log.description.toLowerCase().includes(searchTerm);
+                const matchesUser = userFilter === 'all' || log.user === userFilter;
+                const matchesType = typeFilter === 'all' || log.type === typeFilter;
+                return matchesSearch && matchesUser && matchesType;
+            });
+
+            filteredLogs.forEach(log => {
+                const row = `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${log.timestamp}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${log.user}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${log.type}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${log.description}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function filterAuditLog() {
+            renderAuditLog();
+        }
+
+        // Initial render
+        document.addEventListener('DOMContentLoaded', renderAuditLog);
+
+        // Sidebar toggle for mobile
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        });
+    </script>
+</body>
+</html>
+

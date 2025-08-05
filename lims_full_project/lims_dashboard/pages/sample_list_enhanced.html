@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة العينات - نظام LIMS مختبر تحاليل المياه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',
+                        'primary-light': '#3b82f6',
+                        'secondary': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444',
+                        'gray-light': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        .table-row:hover {
+            background-color: #f8fafc;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 right-0 z-50 w-64 bg-primary shadow-lg sidebar-transition">
+        <!-- Logo -->
+        <div class="flex items-center justify-center h-16 bg-primary-light">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fas fa-flask text-white text-2xl"></i>
+                <span class="text-white text-xl font-bold">نظام LIMS</span>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-8">
+            <div class="px-4">
+                <ul class="space-y-2">
+                    <!-- Dashboard -->
+                    <li>
+                        <a href="../dashboard.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tachometer-alt ml-3"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+
+                    <!-- Sample Management -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            إدارة العينات
+                        </div>
+                    </li>
+                    <li>
+                        <a href="sample_form_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-plus-circle ml-3"></i>
+                            <span>تسجيل عينة جديدة</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="sample_list_enhanced.html" class="flex items-center px-4 py-3 text-white bg-primary-light rounded-lg">
+                            <i class="fas fa-list ml-3"></i>
+                            <span>قائمة العينات</span>
+                        </a>
+                    </li>
+
+                    <!-- Analysis -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التحاليل والنتائج
+                        </div>
+                    </li>
+                    <li>
+                        <a href="result_entry_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-keyboard ml-3"></i>
+                            <span>إدخال النتائج</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="evaluation_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-chart-line ml-3"></i>
+                            <span>تقييم النتائج</span>
+                        </a>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التقارير والمعايير
+                        </div>
+                    </li>
+                    <li>
+                        <a href="report_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-alt ml-3"></i>
+                            <span>التقارير</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standards_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cog ml-3"></i>
+                            <span>إعداد المعايير</span>
+                        </a>
+                    </li>
+
+                    <!-- Administration -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            الإدارة
+                        </div>
+                    </li>
+                    <li>
+                        <a href="users_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-users ml-3"></i>
+                            <span>إدارة المستخدمين</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chemical_management_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-vial ml-3"></i>
+                            <span>إدارة المواد الكيميائية</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- User Info -->
+        <div class="absolute bottom-0 w-full p-4 bg-primary-light">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-primary"></i>
+                </div>
+                <div class="mr-3">
+                    <div class="text-white text-sm font-medium">د. أحمد محمد</div>
+                    <div class="text-blue-200 text-xs">مدير المختبر</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800 mr-4">قائمة العينات</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- Add New Sample Button -->
+                    <a href="sample_form_enhanced.html" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-light transition-colors duration-200">
+                        <i class="fas fa-plus ml-2"></i>
+                        عينة جديدة
+                    </a>
+                    
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="text-gray-500 hover:text-gray-700 relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -left-1 bg-danger text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center text-gray-700 hover:text-gray-900">
+                            <span class="ml-2">د. أحمد محمد</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-6">
+            <!-- Filters and Search -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-filter text-primary ml-2"></i>
+                    البحث والفلترة
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Search by Code -->
+                    <div>
+                        <label for="searchCode" class="block text-sm font-medium text-gray-700 mb-2">
+                            البحث برقم العينة
+                        </label>
+                        <input type="text" id="searchCode" placeholder="WS-2024-001"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+
+                    <!-- Filter by Type -->
+                    <div>
+                        <label for="filterType" class="block text-sm font-medium text-gray-700 mb-2">
+                            نوع العينة
+                        </label>
+                        <select id="filterType"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">جميع الأنواع</option>
+                            <option value="1">مياه شرب</option>
+                            <option value="2">مياه صرف</option>
+                            <option value="3">مياه جوفية</option>
+                            <option value="4">مياه سطحية</option>
+                            <option value="5">مياه بحر</option>
+                            <option value="6">مياه صناعية</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter by Status -->
+                    <div>
+                        <label for="filterStatus" class="block text-sm font-medium text-gray-700 mb-2">
+                            الحالة
+                        </label>
+                        <select id="filterStatus"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">جميع الحالات</option>
+                            <option value="pending">في الانتظار</option>
+                            <option value="in_progress">قيد التحليل</option>
+                            <option value="completed">مكتملة</option>
+                            <option value="rejected">مرفوضة</option>
+                        </select>
+                    </div>
+
+                    <!-- Date Range -->
+                    <div>
+                        <label for="dateFrom" class="block text-sm font-medium text-gray-700 mb-2">
+                            من تاريخ
+                        </label>
+                        <input type="date" id="dateFrom"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                </div>
+
+                <div class="flex justify-end mt-4 space-x-2 space-x-reverse">
+                    <button onclick="clearFilters()" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">
+                        <i class="fas fa-times ml-2"></i>
+                        مسح الفلاتر
+                    </button>
+                    <button onclick="applyFilters()" class="px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-light">
+                        <i class="fas fa-search ml-2"></i>
+                        تطبيق الفلاتر
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-blue-100 text-primary">
+                            <i class="fas fa-vial text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">إجمالي العينات</p>
+                            <p class="text-2xl font-bold text-gray-900" id="totalSamples">1,247</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-yellow-100 text-warning">
+                            <i class="fas fa-clock text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">قيد التحليل</p>
+                            <p class="text-2xl font-bold text-gray-900" id="pendingSamples">23</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-green-100 text-secondary">
+                            <i class="fas fa-check-circle text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">مكتملة</p>
+                            <p class="text-2xl font-bold text-gray-900" id="completedSamples">1,201</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-red-100 text-danger">
+                            <i class="fas fa-exclamation-triangle text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">مرفوضة</p>
+                            <p class="text-2xl font-bold text-gray-900" id="rejectedSamples">23</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Samples Table -->
+            <div class="bg-white rounded-lg shadow-md fade-in">
+                <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                    <h3 class="text-lg font-semibold text-gray-800">قائمة العينات</h3>
+                    <div class="flex space-x-2 space-x-reverse">
+                        <button onclick="exportData()" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">
+                            <i class="fas fa-download ml-2"></i>
+                            تصدير
+                        </button>
+                        <button onclick="printTable()" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">
+                            <i class="fas fa-print ml-2"></i>
+                            طباعة
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200" id="samplesTable">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">رقم العينة</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">نوع المياه</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المصدر</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">تاريخ الجمع</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">تاريخ الاستلام</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">جامع العينة</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحالة</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="samplesTableBody">
+                            <!-- Sample data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                    <div class="text-sm text-gray-700">
+                        عرض <span id="showingFrom">1</span> إلى <span id="showingTo">10</span> من <span id="totalRecords">1247</span> عينة
+                    </div>
+                    <div class="flex space-x-2 space-x-reverse">
+                        <button onclick="previousPage()" class="px-3 py-1 border border-gray-300 rounded text-gray-700 hover:bg-gray-50" id="prevBtn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <span class="px-3 py-1 bg-primary text-white rounded" id="currentPage">1</span>
+                        <button onclick="nextPage()" class="px-3 py-1 border border-gray-300 rounded text-gray-700 hover:bg-gray-50" id="nextBtn">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sample data (in real implementation, this would come from backend)
+        const sampleData = [
+            {
+                id: 1,
+                code: 'WS-2024-001',
+                sample_type: 'مياه شرب',
+                source: 'محطة المياه الرئيسية',
+                date_collected: '2024-08-01',
+                date_received: '2024-08-01',
+                collected_by: 'د. أحمد محمد',
+                status: 'completed'
+            },
+            {
+                id: 2,
+                code: 'WS-2024-002',
+                sample_type: 'مياه صرف',
+                source: 'محطة معالجة الصرف',
+                date_collected: '2024-08-02',
+                date_received: '2024-08-02',
+                collected_by: 'م. سارة أحمد',
+                status: 'in_progress'
+            },
+            {
+                id: 3,
+                code: 'WS-2024-003',
+                sample_type: 'مياه جوفية',
+                source: 'بئر رقم 15',
+                date_collected: '2024-08-03',
+                date_received: '2024-08-03',
+                collected_by: 'أ. محمد علي',
+                status: 'pending'
+            },
+            {
+                id: 4,
+                code: 'WS-2024-004',
+                sample_type: 'مياه سطحية',
+                source: 'نهر النيل - القاهرة',
+                date_collected: '2024-08-04',
+                date_received: '2024-08-04',
+                collected_by: 'د. فاطمة حسن',
+                status: 'completed'
+            },
+            {
+                id: 5,
+                code: 'WS-2024-005',
+                sample_type: 'مياه بحر',
+                source: 'البحر الأحمر - الغردقة',
+                date_collected: '2024-08-05',
+                date_received: '2024-08-05',
+                collected_by: 'د. أحمد محمد',
+                status: 'rejected'
+            }
+        ];
+
+        let currentPage = 1;
+        let itemsPerPage = 10;
+        let filteredData = [...sampleData];
+
+        // Status mapping
+        const statusMap = {
+            'pending': { text: 'في الانتظار', class: 'bg-yellow-100 text-yellow-800' },
+            'in_progress': { text: 'قيد التحليل', class: 'bg-blue-100 text-blue-800' },
+            'completed': { text: 'مكتملة', class: 'bg-green-100 text-green-800' },
+            'rejected': { text: 'مرفوضة', class: 'bg-red-100 text-red-800' }
+        };
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTable();
+            updatePagination();
+        });
+
+        // Render table
+        function renderTable() {
+            const tbody = document.getElementById('samplesTableBody');
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageData = filteredData.slice(startIndex, endIndex);
+
+            tbody.innerHTML = '';
+
+            pageData.forEach(sample => {
+                const status = statusMap[sample.status];
+                const row = `
+                    <tr class="table-row">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${sample.code}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${sample.sample_type}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${sample.source}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${sample.date_collected}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${sample.date_received}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${sample.collected_by}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full ${status.class}">${status.text}</span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <div class="flex space-x-2 space-x-reverse">
+                                <button onclick="viewSample(${sample.id})" class="text-primary hover:text-primary-light">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button onclick="editSample(${sample.id})" class="text-warning hover:text-yellow-600">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button onclick="deleteSample(${sample.id})" class="text-danger hover:text-red-600">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Update pagination
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+            const startIndex = (currentPage - 1) * itemsPerPage + 1;
+            const endIndex = Math.min(currentPage * itemsPerPage, filteredData.length);
+
+            document.getElementById('showingFrom').textContent = startIndex;
+            document.getElementById('showingTo').textContent = endIndex;
+            document.getElementById('totalRecords').textContent = filteredData.length;
+            document.getElementById('currentPage').textContent = currentPage;
+
+            document.getElementById('prevBtn').disabled = currentPage === 1;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages;
+        }
+
+        // Pagination functions
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderTable();
+                updatePagination();
+            }
+        }
+
+        function nextPage() {
+            const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderTable();
+                updatePagination();
+            }
+        }
+
+        // Filter functions
+        function applyFilters() {
+            const searchCode = document.getElementById('searchCode').value.toLowerCase();
+            const filterType = document.getElementById('filterType').value;
+            const filterStatus = document.getElementById('filterStatus').value;
+            const dateFrom = document.getElementById('dateFrom').value;
+
+            filteredData = sampleData.filter(sample => {
+                const matchesCode = !searchCode || sample.code.toLowerCase().includes(searchCode);
+                const matchesType = !filterType || sample.sample_type_id === filterType;
+                const matchesStatus = !filterStatus || sample.status === filterStatus;
+                const matchesDate = !dateFrom || sample.date_collected >= dateFrom;
+
+                return matchesCode && matchesType && matchesStatus && matchesDate;
+            });
+
+            currentPage = 1;
+            renderTable();
+            updatePagination();
+        }
+
+        function clearFilters() {
+            document.getElementById('searchCode').value = '';
+            document.getElementById('filterType').value = '';
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('dateFrom').value = '';
+            
+            filteredData = [...sampleData];
+            currentPage = 1;
+            renderTable();
+            updatePagination();
+        }
+
+        // Action functions
+        function viewSample(id) {
+            alert(`عرض تفاصيل العينة رقم: ${id}`);
+            // In real implementation, navigate to sample details page
+        }
+
+        function editSample(id) {
+            alert(`تعديل العينة رقم: ${id}`);
+            // In real implementation, navigate to edit form
+        }
+
+        function deleteSample(id) {
+            if (confirm('هل أنت متأكد من حذف هذه العينة؟')) {
+                alert(`تم حذف العينة رقم: ${id}`);
+                // In real implementation, send delete request to backend
+            }
+        }
+
+        function exportData() {
+            alert('تصدير البيانات...');
+            // In real implementation, export to Excel/CSV
+        }
+
+        function printTable() {
+            window.print();
+        }
+
+        // Real-time search
+        document.getElementById('searchCode').addEventListener('input', function() {
+            setTimeout(applyFilters, 300);
+        });
+    </script>
+</body>
+</html>
+

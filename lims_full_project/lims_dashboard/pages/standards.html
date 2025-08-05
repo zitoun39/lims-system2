@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعداد المعايير - نظام LIMS مختبر تحاليل المياه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',
+                        'primary-light': '#3b82f6',
+                        'secondary': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444',
+                        'gray-light': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal {
+            transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+        }
+        .modal.hidden { opacity: 0; visibility: hidden; }
+        .modal.visible { opacity: 1; visibility: visible; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 right-0 z-50 w-64 bg-primary shadow-lg sidebar-transition">
+        <!-- Logo -->
+        <div class="flex items-center justify-center h-16 bg-primary-light">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fas fa-flask text-white text-2xl"></i>
+                <span class="text-white text-xl font-bold">نظام LIMS</span>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-8">
+            <div class="px-4">
+                <ul class="space-y-2">
+                    <!-- Dashboard -->
+                    <li>
+                        <a href="../dashboard.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tachometer-alt ml-3"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+
+                    <!-- Sample Management -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            إدارة العينات
+                        </div>
+                    </li>
+                    <li>
+                        <a href="sample_form.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-plus-circle ml-3"></i>
+                            <span>تسجيل عينة جديدة</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="sample_list.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-list ml-3"></i>
+                            <span>قائمة العينات</span>
+                        </a>
+                    </li>
+
+                    <!-- Analysis -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التحاليل والنتائج
+                        </div>
+                    </li>
+                    <li>
+                        <a href="result_entry.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-keyboard ml-3"></i>
+                            <span>إدخال النتائج</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="evaluation.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-chart-line ml-3"></i>
+                            <span>تقييم النتائج</span>
+                        </a>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التقارير والمعايير
+                        </div>
+                    </li>
+                    <li>
+                        <a href="report.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-alt ml-3"></i>
+                            <span>التقارير</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standards.html" class="flex items-center px-4 py-3 text-white bg-primary-light rounded-lg">
+                            <i class="fas fa-cog ml-3"></i>
+                            <span>إعداد المعايير</span>
+                        </a>
+                    </li>
+
+                    <!-- Administration -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            الإدارة
+                        </div>
+                    </li>
+                    <li>
+                        <a href="users.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-users ml-3"></i>
+                            <span>إدارة المستخدمين</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chemicals.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-vial ml-3"></i>
+                            <span>إدارة المواد الكيميائية</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- User Info -->
+        <div class="absolute bottom-0 w-full p-4 bg-primary-light">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-primary"></i>
+                </div>
+                <div class="mr-3">
+                    <div class="text-white text-sm font-medium">د. أحمد محمد</div>
+                    <div class="text-blue-200 text-xs">مدير المختبر</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800 mr-4">إعداد المعايير</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="text-gray-500 hover:text-gray-700 relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -left-1 bg-danger text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center text-gray-700 hover:text-gray-900">
+                            <span class="ml-2">د. أحمد محمد</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-6">
+            <!-- Water Type Selection -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-tint text-primary ml-2"></i>
+                    اختيار نوع المياه
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label for="waterType" class="block text-sm font-medium text-gray-700 mb-2">
+                            نوع المياه
+                        </label>
+                        <select id="waterType" onchange="loadStandards()"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">اختر نوع المياه</option>
+                            <option value="drinking">مياه الشرب</option>
+                            <option value="raw">مياه خام</option>
+                            <option value="treated">مياه معالجة</option>
+                            <option value="wastewater">مياه الصرف</option>
+                            <option value="groundwater">مياه جوفية</option>
+                            <option value="surface">مياه سطحية</option>
+                            <option value="seawater">مياه البحر</option>
+                            <option value="industrial">مياه صناعية</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="standardSource" class="block text-sm font-medium text-gray-700 mb-2">
+                            مصدر المعايير
+                        </label>
+                        <select id="standardSource" onchange="loadStandards()"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="who">منظمة الصحة العالمية (WHO)</option>
+                            <option value="epa">وكالة حماية البيئة الأمريكية (EPA)</option>
+                            <option value="eu">الاتحاد الأوروبي (EU)</option>
+                            <option value="national">المعايير الوطنية</option>
+                            <option value="custom">معايير مخصصة</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="standardVersion" class="block text-sm font-medium text-gray-700 mb-2">
+                            إصدار المعايير
+                        </label>
+                        <select id="standardVersion"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Standards Configuration -->
+            <div id="standardsConfig" class="hidden bg-white rounded-lg shadow-md p-6 fade-in">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                        <i class="fas fa-cogs text-primary ml-2"></i>
+                        إعداد معايير <span id="selectedWaterType" class="text-primary"></span>
+                    </h3>
+                    <div class="flex space-x-2 space-x-reverse">
+                        <button onclick="addParameter()"
+                            class="bg-secondary text-white px-4 py-2 rounded-md hover:bg-green-600 transition-colors duration-200">
+                            <i class="fas fa-plus ml-2"></i>
+                            إضافة معيار
+                        </button>
+                        <button onclick="saveStandards()"
+                            class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-light transition-colors duration-200">
+                            <i class="fas fa-save ml-2"></i>
+                            حفظ المعايير
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Physical Parameters -->
+                <div class="mb-8">
+                    <h4 class="text-md font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-thermometer-half text-blue-500 ml-2"></i>
+                        المعايير الفيزيائية
+                    </h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المعيار</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحد الأدنى</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحد الأقصى</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الوحدة</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200" id="physicalParametersTable">
+                                <!-- Physical parameters will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Chemical Parameters -->
+                <div class="mb-8">
+                    <h4 class="text-md font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-atom text-green-500 ml-2"></i>
+                        المعايير الكيميائية
+                    </h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المعيار</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحد الأدنى</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحد الأقصى</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الوحدة</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200" id="chemicalParametersTable">
+                                <!-- Chemical parameters will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Bacteriological Parameters -->
+                <div class="mb-8">
+                    <h4 class="text-md font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-microscope text-red-500 ml-2"></i>
+                        المعايير البكتريولوجية
+                    </h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المعيار</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحد الأدنى</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحد الأقصى</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الوحدة</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200" id="bacteriologicalParametersTable">
+                                <!-- Bacteriological parameters will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Parameter Modal -->
+    <div id="parameterModal" class="modal fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md mx-auto fade-in">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">إضافة معيار جديد</h3>
+            <form id="parameterForm">
+                <div class="mb-4">
+                    <label for="parameterName" class="block text-sm font-medium text-gray-700 mb-2">اسم المعيار</label>
+                    <input type="text" id="parameterName" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label for="parameterCategory" class="block text-sm font-medium text-gray-700 mb-2">الفئة</label>
+                    <select id="parameterCategory" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="physical">فيزيائية</option>
+                        <option value="chemical">كيميائية</option>
+                        <option value="bacteriological">بكتريولوجية</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label for="parameterMinValue" class="block text-sm font-medium text-gray-700 mb-2">الحد الأدنى</label>
+                    <input type="number" step="0.01" id="parameterMinValue"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label for="parameterMaxValue" class="block text-sm font-medium text-gray-700 mb-2">الحد الأقصى</label>
+                    <input type="number" step="0.01" id="parameterMaxValue"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label for="parameterUnit" class="block text-sm font-medium text-gray-700 mb-2">الوحدة</label>
+                    <input type="text" id="parameterUnit" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+                <div class="flex justify-end space-x-4 space-x-reverse">
+                    <button type="button" onclick="closeParameterModal()"
+                        class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors duration-200">
+                        إلغاء
+                    </button>
+                    <button type="submit"
+                        class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-light transition-colors duration-200">
+                        إضافة المعيار
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Standards data for different water types
+        const standardsData = {
+            drinking: {
+                physical: [
+                    { name: 'درجة الحرارة', min: 15, max: 25, unit: '°C' },
+                    { name: 'العكارة', min: null, max: 1, unit: 'NTU' },
+                    { name: 'التوصيل الكهربائي', min: null, max: 2500, unit: 'μS/cm' },
+                    { name: 'المواد الذائبة الكلية', min: null, max: 1000, unit: 'mg/L' },
+                    { name: 'اللون', min: null, max: 15, unit: 'Pt-Co' }
+                ],
+                chemical: [
+                    { name: 'الأس الهيدروجيني', min: 6.5, max: 8.5, unit: '' },
+                    { name: 'الكلور الحر', min: 0.2, max: 1.0, unit: 'mg/L' },
+                    { name: 'الأكسجين المذاب', min: 5, max: null, unit: 'mg/L' },
+                    { name: 'الكالسيوم', min: null, max: 200, unit: 'mg/L' },
+                    { name: 'المغنيسيوم', min: null, max: 150, unit: 'mg/L' },
+                    { name: 'العسر الكلي', min: null, max: 500, unit: 'mg/L CaCO3' },
+                    { name: 'الكلوريد', min: null, max: 250, unit: 'mg/L' },
+                    { name: 'الكبريتات', min: null, max: 250, unit: 'mg/L' },
+                    { name: 'النترات', min: null, max: 50, unit: 'mg/L' }
+                ],
+                bacteriological: [
+                    { name: 'الكوليفورم الكلي', min: null, max: 0, unit: 'CFU/100ml' },
+                    { name: 'الإشريكية القولونية', min: null, max: 0, unit: 'CFU/100ml' },
+                    { name: 'المعوية', min: null, max: 0, unit: 'CFU/100ml' }
+                ]
+            },
+            raw: {
+                physical: [
+                    { name: 'درجة الحرارة', min: 10, max: 30, unit: '°C' },
+                    { name: 'العكارة', min: null, max: 4, unit: 'NTU' },
+                    { name: 'التوصيل الكهربائي', min: null, max: 2500, unit: 'μS/cm' }
+                ],
+                chemical: [
+                    { name: 'الأس الهيدروجيني', min: 6.5, max: 8.5, unit: '' },
+                    { name: 'الأكسجين المذاب', min: 4, max: null, unit: 'mg/L' },
+                    { name: 'النترات', min: null, max: 50, unit: 'mg/L' }
+                ],
+                bacteriological: [
+                    { name: 'الكوليفورم الكلي', min: null, max: 1000, unit: 'CFU/100ml' },
+                    { name: 'الإشريكية القولونية', min: null, max: 100, unit: 'CFU/100ml' }
+                ]
+            }
+        };
+
+        let currentStandards = {};
+
+        function loadStandards() {
+            const waterType = document.getElementById('waterType').value;
+            const standardSource = document.getElementById('standardSource').value;
+            
+            if (waterType && standardsData[waterType]) {
+                currentStandards = JSON.parse(JSON.stringify(standardsData[waterType]));
+                document.getElementById('selectedWaterType').textContent = document.getElementById('waterType').selectedOptions[0].text;
+                document.getElementById('standardsConfig').classList.remove('hidden');
+                
+                renderParametersTable('physical', 'physicalParametersTable');
+                renderParametersTable('chemical', 'chemicalParametersTable');
+                renderParametersTable('bacteriological', 'bacteriologicalParametersTable');
+            } else {
+                document.getElementById('standardsConfig').classList.add('hidden');
+            }
+        }
+
+        function renderParametersTable(category, tableId) {
+            const tbody = document.getElementById(tableId);
+            tbody.innerHTML = '';
+            
+            if (currentStandards[category]) {
+                currentStandards[category].forEach((param, index) => {
+                    const row = `
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                <input type="text" value="${param.name}" onchange="updateParameter('${category}', ${index}, 'name', this.value)"
+                                    class="w-full px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-primary">
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <input type="number" step="0.01" value="${param.min || ''}" onchange="updateParameter('${category}', ${index}, 'min', this.value)"
+                                    class="w-full px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-primary">
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <input type="number" step="0.01" value="${param.max || ''}" onchange="updateParameter('${category}', ${index}, 'max', this.value)"
+                                    class="w-full px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-primary">
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <input type="text" value="${param.unit}" onchange="updateParameter('${category}', ${index}, 'unit', this.value)"
+                                    class="w-full px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-primary">
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button onclick="deleteParameter('${category}', ${index})" class="text-danger hover:text-red-700">
+                                    <i class="fas fa-trash"></i> حذف
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            }
+        }
+
+        function updateParameter(category, index, field, value) {
+            if (currentStandards[category] && currentStandards[category][index]) {
+                if (field === 'min' || field === 'max') {
+                    currentStandards[category][index][field] = value ? parseFloat(value) : null;
+                } else {
+                    currentStandards[category][index][field] = value;
+                }
+            }
+        }
+
+        function deleteParameter(category, index) {
+            if (confirm('هل أنت متأكد أنك تريد حذف هذا المعيار؟')) {
+                currentStandards[category].splice(index, 1);
+                renderParametersTable(category, category + 'ParametersTable');
+            }
+        }
+
+        function addParameter() {
+            document.getElementById('parameterModal').classList.remove('hidden');
+            document.getElementById('parameterModal').classList.add('visible');
+        }
+
+        function closeParameterModal() {
+            document.getElementById('parameterModal').classList.remove('visible');
+            document.getElementById('parameterModal').classList.add('hidden');
+            document.getElementById('parameterForm').reset();
+        }
+
+        document.getElementById('parameterForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('parameterName').value;
+            const category = document.getElementById('parameterCategory').value;
+            const minValue = document.getElementById('parameterMinValue').value;
+            const maxValue = document.getElementById('parameterMaxValue').value;
+            const unit = document.getElementById('parameterUnit').value;
+
+            const newParameter = {
+                name: name,
+                min: minValue ? parseFloat(minValue) : null,
+                max: maxValue ? parseFloat(maxValue) : null,
+                unit: unit
+            };
+
+            if (!currentStandards[category]) {
+                currentStandards[category] = [];
+            }
+            
+            currentStandards[category].push(newParameter);
+            renderParametersTable(category, category + 'ParametersTable');
+            closeParameterModal();
+        });
+
+        function saveStandards() {
+            const waterType = document.getElementById('waterType').value;
+            const standardSource = document.getElementById('standardSource').value;
+            const standardVersion = document.getElementById('standardVersion').value;
+            
+            if (!waterType) {
+                alert('يرجى اختيار نوع المياه أولاً');
+                return;
+            }
+
+            // In a real application, this would save to the database
+            console.log('Saving standards:', {
+                waterType,
+                standardSource,
+                standardVersion,
+                standards: currentStandards
+            });
+
+            alert('تم حفظ المعايير بنجاح!');
+        }
+
+        // Sidebar toggle for mobile
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        });
+    </script>
+</body>
+</html>
+

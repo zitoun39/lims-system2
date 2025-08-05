@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة غير موجودة - نظام LIMS مختبر تحاليل المياه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',
+                        'primary-light': '#3b82f6',
+                        'secondary': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444',
+                        'gray-light': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center">
+    <div class="max-w-md w-full mx-auto text-center fade-in">
+        <!-- Logo -->
+        <div class="mb-8">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-primary rounded-full mb-4 bounce">
+                <i class="fas fa-flask text-white text-3xl"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-primary">نظام LIMS</h1>
+            <p class="text-gray-600">مختبر تحاليل المياه</p>
+        </div>
+
+        <!-- 404 Error -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-6">
+            <div class="text-6xl font-bold text-primary mb-4">404</div>
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">الصفحة غير موجودة</h2>
+            <p class="text-gray-600 mb-6">
+                عذراً، الصفحة التي تبحث عنها غير موجودة أو تم نقلها إلى موقع آخر.
+                يرجى التحقق من الرابط أو العودة إلى الصفحة الرئيسية.
+            </p>
+            
+            <!-- Action Buttons -->
+            <div class="space-y-3">
+                <a href="dashboard.html" 
+                   class="w-full bg-primary text-white px-6 py-3 rounded-md hover:bg-primary-light transition-colors duration-200 inline-flex items-center justify-center">
+                    <i class="fas fa-home ml-2"></i>
+                    العودة إلى لوحة التحكم
+                </a>
+                <button onclick="history.back()" 
+                        class="w-full bg-gray-500 text-white px-6 py-3 rounded-md hover:bg-gray-600 transition-colors duration-200 inline-flex items-center justify-center">
+                    <i class="fas fa-arrow-right ml-2"></i>
+                    العودة إلى الصفحة السابقة
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">روابط سريعة</h3>
+            <div class="grid grid-cols-2 gap-3">
+                <a href="pages/sample_form.html" 
+                   class="text-primary hover:text-primary-light transition-colors duration-200 text-sm">
+                    <i class="fas fa-plus-circle ml-1"></i>
+                    تسجيل عينة
+                </a>
+                <a href="pages/sample_list.html" 
+                   class="text-primary hover:text-primary-light transition-colors duration-200 text-sm">
+                    <i class="fas fa-list ml-1"></i>
+                    قائمة العينات
+                </a>
+                <a href="pages/result_entry.html" 
+                   class="text-primary hover:text-primary-light transition-colors duration-200 text-sm">
+                    <i class="fas fa-keyboard ml-1"></i>
+                    إدخال النتائج
+                </a>
+                <a href="pages/report.html" 
+                   class="text-primary hover:text-primary-light transition-colors duration-200 text-sm">
+                    <i class="fas fa-file-alt ml-1"></i>
+                    التقارير
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2025 نظام LIMS - مختبر تحاليل المياه. جميع الحقوق محفوظة.</p>
+        </div>
+    </div>
+</body>
+</html>
+

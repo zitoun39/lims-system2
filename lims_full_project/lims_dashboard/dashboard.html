@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - نظام LIMS مختبر تحاليل المياه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',
+                        'primary-light': '#3b82f6',
+                        'secondary': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444',
+                        'gray-light': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card-hover {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 right-0 z-50 w-64 bg-primary shadow-lg sidebar-transition">
+        <!-- Logo -->
+        <div class="flex items-center justify-center h-16 bg-primary-light">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fas fa-flask text-white text-2xl"></i>
+                <span class="text-white text-xl font-bold">نظام LIMS</span>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-8">
+            <div class="px-4">
+                <ul class="space-y-2">
+                    <!-- Dashboard -->
+                    <li>
+                        <a href="dashboard.html" class="flex items-center px-4 py-3 text-white bg-primary-light rounded-lg">
+                            <i class="fas fa-tachometer-alt ml-3"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+
+                    <!-- Sample Management -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            إدارة العينات
+                        </div>
+                    </li>
+                    <li>
+                        <a href="pages/sample_form.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-plus-circle ml-3"></i>
+                            <span>تسجيل عينة جديدة</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pages/sample_list.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-list ml-3"></i>
+                            <span>قائمة العينات</span>
+                        </a>
+                    </li>
+
+                    <!-- Analysis -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التحاليل والنتائج
+                        </div>
+                    </li>
+                    <li>
+                        <a href="pages/result_entry.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-keyboard ml-3"></i>
+                            <span>إدخال النتائج</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pages/evaluation.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-chart-line ml-3"></i>
+                            <span>تقييم النتائج</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pages/review_results.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-check-double ml-3"></i>
+                            <span>مراجعة واعتماد النتائج</span>
+                        </a>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التقارير والمعايير
+                        </div>
+                    </li>
+                    <li>
+                        <a href="pages/report.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-alt ml-3"></i>
+                            <span>التقارير</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pages/standards.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cog ml-3"></i>
+                            <span>إعداد المعايير</span>
+                        </a>
+                    </li>
+
+                    <!-- Administration -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            الإدارة
+                        </div>
+                    </li>
+                    <li>
+                        <a href="pages/users.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-users ml-3"></i>
+                            <span>إدارة المستخدمين</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pages/chemicals.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-vial ml-3"></i>
+                            <span>إدارة المواد الكيميائية</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pages/water_types.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tint ml-3"></i>
+                            <span>إعداد أنواع المياه</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pages/roles_permissions.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-shield-alt ml-3"></i>
+                            <span>إدارة الصلاحيات</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pages/settings.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cogs ml-3"></i>
+                            <span>إعدادات النظام</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- User Info -->
+        <div class="absolute bottom-0 w-full p-4 bg-primary-light">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-primary"></i>
+                </div>
+                <div class="mr-3">
+                    <div class="text-white text-sm font-medium">د. أحمد محمد</div>
+                    <div class="text-blue-200 text-xs">مدير المختبر</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800 mr-4">لوحة التحكم</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- Quick Actions -->
+                    <a href="pages/sample_form.html" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-light transition-colors duration-200">
+                        <i class="fas fa-plus ml-2"></i>
+                        عينة جديدة
+                    </a>
+                    
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="text-gray-500 hover:text-gray-700 relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -left-1 bg-danger text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">5</span>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center text-gray-700 hover:text-gray-900">
+                            <span class="ml-2">د. أحمد محمد</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-6">
+            <!-- Alerts Section -->
+            <div class="mb-6">
+                <!-- Critical Alerts -->
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-4 pulse-animation">
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-triangle text-red-500 text-xl ml-3"></i>
+                        <div>
+                            <h4 class="text-red-800 font-semibold">تنبيهات هامة</h4>
+                            <p class="text-red-700 text-sm">3 عينات متأخرة عن موعد التحليل • 2 مواد كيميائية منتهية الصلاحية</p>
+                        </div>
+                        <button class="mr-auto bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600">
+                            عرض التفاصيل
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                <!-- Total Samples -->
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-blue-100 text-primary">
+                            <i class="fas fa-vial text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">إجمالي العينات</p>
+                            <p class="text-2xl font-bold text-gray-900" id="totalSamples">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- In Progress Samples -->
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-yellow-100 text-warning">
+                            <i class="fas fa-clock text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">قيد التحليل</p>
+                            <p class="text-2xl font-bold text-gray-900" id="inProgressSamples">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completed Samples -->
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-green-100 text-secondary">
+                            <i class="fas fa-check-circle text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">مكتملة</p>
+                            <p class="text-2xl font-bold text-gray-900" id="completedSamples">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rejected Samples -->
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-red-100 text-danger">
+                            <i class="fas fa-exclamation-triangle text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">مرفوضة</p>
+                            <p class="text-2xl font-bold text-gray-900" id="rejectedSamples">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts and Recent Activity -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- Sample Types Chart -->
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-chart-pie text-primary ml-2"></i>
+                        توزيع العينات حسب النوع
+                    </h3>
+                    <canvas id="sampleTypesChart" width="400" height="200"></canvas>
+                </div>
+
+                <!-- Weekly Trend -->
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-chart-line text-primary ml-2"></i>
+                        اتجاه العينات الأسبوعي
+                    </h3>
+                    <canvas id="weeklyTrendChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Samples Table -->
+            <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-history text-primary ml-2"></i>
+                    آخر العينات المسجلة
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">رمز العينة</th>
+                                <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">نوع العينة</th>
+                                <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">تاريخ الجمع</th>
+                                <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحالة</th>
+                                <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentSamplesTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Sample rows will be injected here by JavaScript -->
+                            <tr>
+                                <td colspan="5" class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">
+                                    لا توجد عينات لعرضها.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-4 text-center">
+                    <a href="pages/sample_list.html" class="text-primary hover:underline">عرض جميع العينات <i class="fas fa-arrow-left mr-2"></i></a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost/lims_dashboard/backend/';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchDashboardStats();
+            setInterval(fetchDashboardStats, 30000); // Update every 30 seconds
+            fetchRecentSamples();
+        });
+
+        async function fetchDashboardStats() {
+            try {
+                const response = await fetch(API_BASE_URL + 'get_stats.php');
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('totalSamples').textContent = result.data.total_samples || 0;
+                    document.getElementById('inProgressSamples').textContent = result.data.in_progress_samples || 0;
+                    document.getElementById('completedSamples').textContent = result.data.completed_samples || 0;
+                    document.getElementById('rejectedSamples').textContent = result.data.rejected_samples || 0;
+                    
+                    // Update charts
+                    updateSampleTypesChart(result.data.sample_types_distribution);
+                    updateWeeklyTrendChart(result.data.weekly_trend);
+
+                } else {
+                    console.error('Failed to fetch dashboard stats:', result.message);
+                }
+            } catch (error) {
+                console.error('Error fetching dashboard stats:', error);
+            }
+        }
+
+        async function fetchRecentSamples() {
+            try {
+                const response = await fetch(API_BASE_URL + 'get_samples.php?limit=5'); // Fetch last 5 samples
+                const result = await response.json();
+
+                if (result.success) {
+                    renderRecentSamplesTable(result.data.samples);
+                } else {
+                    console.error('Failed to fetch recent samples:', result.message);
+                    document.getElementById('recentSamplesTableBody').innerHTML = `<tr><td colspan="5" class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">${result.message}</td></tr>`;
+                }
+            } catch (error) {
+                console.error('Error fetching recent samples:', error);
+                document.getElementById('recentSamplesTableBody').innerHTML = `<tr><td colspan="5" class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">حدث خطأ أثناء جلب العينات الأخيرة.</td></tr>`;
+            }
+        }
+
+        function renderRecentSamplesTable(samples) {
+            const tableBody = document.getElementById('recentSamplesTableBody');
+            tableBody.innerHTML = ''; // Clear existing rows
+
+            if (samples.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="5" class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">لا توجد عينات لعرضها.</td></tr>`;
+                return;
+            }
+
+            samples.forEach(sample => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${sample.code}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${sample.sample_type_name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${sample.date_collected.split(' ')[0]}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusClass(sample.status)}">
+                            ${getStatusText(sample.status)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        <a href="#" class="text-primary hover:text-primary-light ml-2">عرض</a>
+                        <a href="#" class="text-secondary hover:text-green-700 ml-2">تعديل</a>
+                        <a href="#" class="text-danger hover:text-red-700">حذف</a>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function getStatusClass(status) {
+            switch (status) {
+                case 'pending': return 'bg-gray-100 text-gray-800';
+                case 'in_progress': return 'bg-yellow-100 text-yellow-800';
+                case 'completed': return 'bg-green-100 text-green-800';
+                case 'rejected': return 'bg-red-100 text-red-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        function getStatusText(status) {
+            switch (status) {
+                case 'pending': return 'في الانتظار';
+                case 'in_progress': return 'قيد التحليل';
+                case 'completed': return 'مكتملة';
+                case 'rejected': return 'مرفوضة';
+                default: return 'غير معروف';
+            }
+        }
+
+        // Chart.js instances
+        let sampleTypesChartInstance;
+        let weeklyTrendChartInstance;
+
+        function updateSampleTypesChart(data) {
+            const ctx = document.getElementById('sampleTypesChart').getContext('2d');
+            const labels = data.map(item => item.name);
+            const counts = data.map(item => item.count);
+
+            if (sampleTypesChartInstance) {
+                sampleTypesChartInstance.destroy();
+            }
+            sampleTypesChartInstance = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: counts,
+                        backgroundColor: [
+                            '#3b82f6', // primary-light
+                            '#10b981', // secondary
+                            '#f59e0b', // warning
+                            '#ef4444', // danger
+                            '#6b7280', // gray
+                            '#8b5cf6', // purple
+                            '#ec4899'  // pink
+                        ],
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: false,
+                            text: 'توزيع العينات حسب النوع'
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateWeeklyTrendChart(data) {
+            const ctx = document.getElementById('weeklyTrendChart').getContext('2d');
+            const labels = data.map(item => item.day);
+            const counts = data.map(item => item.count);
+
+            if (weeklyTrendChartInstance) {
+                weeklyTrendChartInstance.destroy();
+            }
+            weeklyTrendChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'عدد العينات المسجلة',
+                        data: counts,
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                        fill: true,
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false,
+                        },
+                        title: {
+                            display: false,
+                            text: 'اتجاه العينات الأسبوعي'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'عدد العينات'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'اليوم'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Sidebar toggle logic
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const mainContent = document.querySelector('.mr-64');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-right-64');
+            if (sidebar.classList.contains('-right-64')) {
+                mainContent.classList.remove('mr-64');
+                mainContent.classList.add('mr-0');
+            } else {
+                mainContent.classList.remove('mr-0');
+                mainContent.classList.add('mr-64');
+            }
+        });
+
+        // Hide sidebar on larger screens if it was toggled off
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                sidebar.classList.remove('-right-64');
+                mainContent.classList.remove('mr-0');
+                mainContent.classList.add('mr-64');
+            }
+        });
+    </script>
+</body>
+</html>
+

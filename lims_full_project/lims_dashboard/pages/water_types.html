@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعداد أنواع المياه - نظام LIMS مختبر تحاليل المياه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',
+                        'primary-light': '#3b82f6',
+                        'secondary': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444',
+                        'gray-light': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal {
+            transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+        }
+        .modal.hidden { opacity: 0; visibility: hidden; }
+        .modal.visible { opacity: 1; visibility: visible; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 right-0 z-50 w-64 bg-primary shadow-lg sidebar-transition">
+        <!-- Logo -->
+        <div class="flex items-center justify-center h-16 bg-primary-light">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fas fa-flask text-white text-2xl"></i>
+                <span class="text-white text-xl font-bold">نظام LIMS</span>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-8">
+            <div class="px-4">
+                <ul class="space-y-2">
+                    <!-- Dashboard -->
+                    <li>
+                        <a href="../dashboard.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tachometer-alt ml-3"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+
+                    <!-- Sample Management -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            إدارة العينات
+                        </div>
+                    </li>
+                    <li>
+                        <a href="sample_form.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-plus-circle ml-3"></i>
+                            <span>تسجيل عينة جديدة</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="sample_list.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-list ml-3"></i>
+                            <span>قائمة العينات</span>
+                        </a>
+                    </li>
+
+                    <!-- Analysis -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التحاليل والنتائج
+                        </div>
+                    </li>
+                    <li>
+                        <a href="result_entry.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-keyboard ml-3"></i>
+                            <span>إدخال النتائج</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="evaluation.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-chart-line ml-3"></i>
+                            <span>تقييم النتائج</span>
+                        </a>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التقارير والمعايير
+                        </div>
+                    </li>
+                    <li>
+                        <a href="report.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-alt ml-3"></i>
+                            <span>التقارير</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standards.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cog ml-3"></i>
+                            <span>إعداد المعايير</span>
+                        </a>
+                    </li>
+
+                    <!-- Administration -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            الإدارة
+                        </div>
+                    </li>
+                    <li>
+                        <a href="users.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-users ml-3"></i>
+                            <span>إدارة المستخدمين</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chemicals.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-vial ml-3"></i>
+                            <span>إدارة المواد الكيميائية</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- User Info -->
+        <div class="absolute bottom-0 w-full p-4 bg-primary-light">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-primary"></i>
+                </div>
+                <div class="mr-3">
+                    <div class="text-white text-sm font-medium">د. أحمد محمد</div>
+                    <div class="text-blue-200 text-xs">مدير المختبر</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800 mr-4">إعداد أنواع المياه</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="text-gray-500 hover:text-gray-700 relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -left-1 bg-danger text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center text-gray-700 hover:text-gray-900">
+                            <span class="ml-2">د. أحمد محمد</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-6">
+            <!-- Water Types Management Section -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                        <i class="fas fa-tint text-primary ml-2"></i>
+                        قائمة أنواع المياه
+                    </h3>
+                    <button onclick="openAddWaterTypeModal()"
+                        class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-light transition-colors duration-200">
+                        <i class="fas fa-plus ml-2"></i>
+                        إضافة نوع مياه جديد
+                    </button>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="mb-4">
+                    <input type="text" id="waterTypeSearch" onkeyup="filterWaterTypes()"
+                        placeholder="بحث باسم نوع المياه..."
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+
+                <!-- Water Types Table -->
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الاسم</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الوصف</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المعايير الافتراضية</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="waterTypesTableBody">
+                            <!-- Water type rows will be populated here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center mt-4">
+                    <nav class="relative z-0 inline-flex shadow-sm -space-x-px" aria-label="Pagination">
+                        <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                            <span class="sr-only">Previous</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="#" aria-current="page" class="z-10 bg-primary-light border-primary text-white relative inline-flex items-center px-4 py-2 text-sm font-medium">
+                            1
+                        </a>
+                        <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            2
+                        </a>
+                        <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            3
+                        </a>
+                        <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                            <span class="sr-only">Next</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Water Type Modal -->
+    <div id="waterTypeModal" class="modal fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md mx-auto fade-in">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4" id="modalTitle">إضافة نوع مياه جديد</h3>
+            <form id="waterTypeForm">
+                <input type="hidden" id="waterTypeId">
+                <div class="mb-4">
+                    <label for="waterTypeName" class="block text-sm font-medium text-gray-700 mb-2">اسم نوع المياه</label>
+                    <input type="text" id="waterTypeName" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label for="waterTypeDescription" class="block text-sm font-medium text-gray-700 mb-2">الوصف</label>
+                    <textarea id="waterTypeDescription" rows="3"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                </div>
+                <div class="mb-4">
+                    <label for="defaultStandards" class="block text-sm font-medium text-gray-700 mb-2">المعايير الافتراضية المرتبطة</label>
+                    <select id="defaultStandards" multiple
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent h-32">
+                        <option value="drinking">معايير مياه الشرب (WHO)</option>
+                        <option value="raw">معايير المياه الخام (EPA)</option>
+                        <option value="treated">معايير المياه المعالجة (EU)</option>
+                        <option value="wastewater">معايير مياه الصرف (National)</option>
+                    </select>
+                    <p class="text-xs text-gray-500 mt-1">يمكن اختيار أكثر من معيار بالضغط على Ctrl</p>
+                </div>
+                <div class="flex justify-end space-x-4 space-x-reverse">
+                    <button type="button" onclick="closeWaterTypeModal()"
+                        class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors duration-200">
+                        إلغاء
+                    </button>
+                    <button type="submit"
+                        class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-light transition-colors duration-200">
+                        حفظ نوع المياه
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let waterTypes = [
+            { id: 1, name: 'مياه الشرب', description: 'المياه المخصصة للاستهلاك البشري', defaultStandards: ['drinking'] },
+            { id: 2, name: 'مياه خام', description: 'المياه غير المعالجة من المصادر الطبيعية', defaultStandards: ['raw'] },
+            { id: 3, name: 'مياه معالجة', description: 'المياه التي خضعت لعمليات معالجة', defaultStandards: ['treated'] },
+            { id: 4, name: 'مياه الصرف', description: 'المياه المستعملة الناتجة عن الأنشطة البشرية', defaultStandards: ['wastewater'] }
+        ];
+
+        function renderWaterTypes() {
+            const tbody = document.getElementById('waterTypesTableBody');
+            tbody.innerHTML = '';
+            const searchTerm = document.getElementById('waterTypeSearch').value.toLowerCase();
+
+            const filteredWaterTypes = waterTypes.filter(type => {
+                return type.name.toLowerCase().includes(searchTerm) || type.description.toLowerCase().includes(searchTerm);
+            });
+
+            filteredWaterTypes.forEach(type => {
+                const standardsText = type.defaultStandards.map(s => {
+                    switch(s) {
+                        case 'drinking': return 'مياه الشرب (WHO)';
+                        case 'raw': return 'المياه الخام (EPA)';
+                        case 'treated': return 'المياه المعالجة (EU)';
+                        case 'wastewater': return 'مياه الصرف (National)';
+                        default: return s;
+                    }
+                }).join(', ');
+
+                const row = `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${type.name}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${type.description}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${standardsText}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                            <button onclick="editWaterType(${type.id})" class="text-primary hover:text-primary-light ml-2">
+                                <i class="fas fa-edit"></i> تعديل
+                            </button>
+                            <button onclick="deleteWaterType(${type.id})" class="text-danger hover:text-red-700">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function filterWaterTypes() {
+            renderWaterTypes();
+        }
+
+        function openAddWaterTypeModal() {
+            document.getElementById('modalTitle').textContent = 'إضافة نوع مياه جديد';
+            document.getElementById('waterTypeId').value = '';
+            document.getElementById('waterTypeForm').reset();
+            // Clear selected options for defaultStandards
+            Array.from(document.getElementById('defaultStandards').options).forEach(option => {
+                option.selected = false;
+            });
+            document.getElementById('waterTypeModal').classList.remove('hidden');
+            document.getElementById('waterTypeModal').classList.add('visible');
+        }
+
+        function closeWaterTypeModal() {
+            document.getElementById('waterTypeModal').classList.remove('visible');
+            document.getElementById('waterTypeModal').classList.add('hidden');
+        }
+
+        function editWaterType(id) {
+            const type = waterTypes.find(t => t.id === id);
+            if (type) {
+                document.getElementById('modalTitle').textContent = 'تعديل نوع مياه';
+                document.getElementById('waterTypeId').value = type.id;
+                document.getElementById('waterTypeName').value = type.name;
+                document.getElementById('waterTypeDescription').value = type.description;
+                
+                // Set selected options for defaultStandards
+                Array.from(document.getElementById('defaultStandards').options).forEach(option => {
+                    option.selected = type.defaultStandards.includes(option.value);
+                });
+
+                document.getElementById('waterTypeModal').classList.remove('hidden');
+                document.getElementById('waterTypeModal').classList.add('visible');
+            }
+        }
+
+        document.getElementById('waterTypeForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const waterTypeId = document.getElementById('waterTypeId').value;
+            const name = document.getElementById('waterTypeName').value;
+            const description = document.getElementById('waterTypeDescription').value;
+            const defaultStandards = Array.from(document.getElementById('defaultStandards').selectedOptions).map(option => option.value);
+
+            if (waterTypeId) {
+                // Edit existing water type
+                const typeIndex = waterTypes.findIndex(t => t.id == waterTypeId);
+                if (typeIndex !== -1) {
+                    waterTypes[typeIndex] = { ...waterTypes[typeIndex], name, description, defaultStandards };
+                }
+            } else {
+                // Add new water type
+                const newId = waterTypes.length > 0 ? Math.max(...waterTypes.map(t => t.id)) + 1 : 1;
+                waterTypes.push({ id: newId, name, description, defaultStandards });
+            }
+            renderWaterTypes();
+            closeWaterTypeModal();
+        });
+
+        function deleteWaterType(id) {
+            if (confirm('هل أنت متأكد أنك تريد حذف نوع المياه هذا؟')) {
+                waterTypes = waterTypes.filter(type => type.id !== id);
+                renderWaterTypes();
+            }
+        }
+
+        // Initial render
+        document.addEventListener('DOMContentLoaded', renderWaterTypes);
+
+        // Sidebar toggle for mobile
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        });
+    </script>
+</body>
+</html>
+

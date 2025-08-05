@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقييم النتائج - نظام LIMS مختبر تحاليل المياه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',
+                        'primary-light': '#3b82f6',
+                        'secondary': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444',
+                        'gray-light': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        .status-badge.pass { background-color: #d1fae5; color: #065f46; }
+        .status-badge.fail { background-color: #fee2e2; color: #991b1b; }
+        .status-badge.warning { background-color: #fffbeb; color: #92400e; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 right-0 z-50 w-64 bg-primary shadow-lg sidebar-transition">
+        <!-- Logo -->
+        <div class="flex items-center justify-center h-16 bg-primary-light">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fas fa-flask text-white text-2xl"></i>
+                <span class="text-white text-xl font-bold">نظام LIMS</span>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-8">
+            <div class="px-4">
+                <ul class="space-y-2">
+                    <!-- Dashboard -->
+                    <li>
+                        <a href="../dashboard.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tachometer-alt ml-3"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+
+                    <!-- Sample Management -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            إدارة العينات
+                        </div>
+                    </li>
+                    <li>
+                        <a href="sample_form.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-plus-circle ml-3"></i>
+                            <span>تسجيل عينة جديدة</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="sample_list.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-list ml-3"></i>
+                            <span>قائمة العينات</span>
+                        </a>
+                    </li>
+
+                    <!-- Analysis -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التحاليل والنتائج
+                        </div>
+                    </li>
+                    <li>
+                        <a href="result_entry.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-keyboard ml-3"></i>
+                            <span>إدخال النتائج</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="evaluation.html" class="flex items-center px-4 py-3 text-white bg-primary-light rounded-lg">
+                            <i class="fas fa-chart-line ml-3"></i>
+                            <span>تقييم النتائج</span>
+                        </a>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التقارير والمعايير
+                        </div>
+                    </li>
+                    <li>
+                        <a href="report.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-alt ml-3"></i>
+                            <span>التقارير</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standards.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cog ml-3"></i>
+                            <span>إعداد المعايير</span>
+                        </a>
+                    </li>
+
+                    <!-- Administration -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            الإدارة
+                        </div>
+                    </li>
+                    <li>
+                        <a href="users.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-users ml-3"></i>
+                            <span>إدارة المستخدمين</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chemicals.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-vial ml-3"></i>
+                            <span>إدارة المواد الكيميائية</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- User Info -->
+        <div class="absolute bottom-0 w-full p-4 bg-primary-light">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-primary"></i>
+                </div>
+                <div class="mr-3">
+                    <div class="text-white text-sm font-medium">د. أحمد محمد</div>
+                    <div class="text-blue-200 text-xs">مدير المختبر</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800 mr-4">تقييم النتائج</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="text-gray-500 hover:text-gray-700 relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -left-1 bg-danger text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center text-gray-700 hover:text-gray-900">
+                            <span class="ml-2">د. أحمد محمد</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-6">
+            <!-- Sample Selection -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-search text-primary ml-2"></i>
+                    اختيار العينة للتقييم
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label for="sampleCode" class="block text-sm font-medium text-gray-700 mb-2">
+                            رقم العينة
+                        </label>
+                        <select id="sampleCode" onchange="loadSampleForEvaluation()"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">اختر العينة</option>
+                            <option value="BR-0001">BR-0001 - مياه خام</option>
+                            <option value="PR-0002">PR-0002 - مياه معالجة أولية</option>
+                            <option value="TR-0003">TR-0003 - مياه معالجة</option>
+                            <option value="BR-0004">BR-0004 - مياه خام</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="sampleType" class="block text-sm font-medium text-gray-700 mb-2">
+                            نوع العينة
+                        </label>
+                        <input type="text" id="sampleType" readonly
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100">
+                    </div>
+
+                    <div>
+                        <label for="sampleSource" class="block text-sm font-medium text-gray-700 mb-2">
+                            مصدر العينة
+                        </label>
+                        <input type="text" id="sampleSource" readonly
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100">
+                    </div>
+                </div>
+
+                <!-- Sample Info Display -->
+                <div id="sampleInfo" class="hidden mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                        <div>
+                            <span class="font-medium text-gray-700">تاريخ الجمع:</span>
+                            <span id="collectionDate" class="text-gray-600"></span>
+                        </div>
+                        <div>
+                            <span class="font-medium text-gray-700">تاريخ الاستلام:</span>
+                            <span id="receivedDate" class="text-gray-600"></span>
+                        </div>
+                        <div>
+                            <span class="font-medium text-gray-700">جامع العينة:</span>
+                            <span id="collector" class="text-gray-600"></span>
+                        </div>
+                        <div>
+                            <span class="font-medium text-gray-700">الأولوية:</span>
+                            <span id="priority" class="text-gray-600"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evaluation Results -->
+            <div id="evaluationResults" class="hidden bg-white rounded-lg shadow-md p-6 fade-in">
+                <h3 class="text-lg font-semibold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-clipboard-check text-primary ml-2"></i>
+                    نتائج التقييم والمعايير
+                </h3>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <!-- Overall Status -->
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <h4 class="text-md font-semibold text-gray-800 mb-3">الحالة العامة للعينة</h4>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-gray-900" id="overallStatusText"></span>
+                            <span id="overallStatusBadge" class="status-badge"></span>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2" id="overallStatusMessage"></p>
+                    </div>
+
+                    <!-- Compliance Summary Chart -->
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <h4 class="text-md font-semibold text-gray-800 mb-3">ملخص التوافق مع المعايير</h4>
+                        <canvas id="complianceChart" width="400" height="150"></canvas>
+                    </div>
+                </div>
+
+                <!-- Detailed Parameters Evaluation -->
+                <div class="mb-8">
+                    <h4 class="text-md font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-list-alt text-secondary ml-2"></i>
+                        تفاصيل تقييم المعايير
+                    </h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المعيار</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">القيمة المقاسة</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المعيار المرجعي</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الوحدة</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحالة</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">ملاحظات</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200" id="parametersTableBody">
+                                <!-- Parameters will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recommendations and Actions -->
+                <div class="mb-6">
+                    <h4 class="text-md font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-lightbulb text-warning ml-2"></i>
+                        التوصيات والإجراءات المقترحة
+                    </h4>
+                    <textarea id="recommendations" rows="5" readonly
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 focus:outline-none"></textarea>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex justify-center space-x-4 space-x-reverse">
+                    <button onclick="generateReport()"
+                        class="px-6 py-2 bg-primary text-white rounded-md hover:bg-primary-light focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-200">
+                        <i class="fas fa-file-alt ml-2"></i>
+                        توليد تقرير
+                    </button>
+                    <button onclick="sendForReview()"
+                        class="px-6 py-2 bg-secondary text-white rounded-md hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 transition-colors duration-200">
+                        <i class="fas fa-paper-plane ml-2"></i>
+                        إرسال للمراجعة
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sample data for demonstration
+        const sampleResults = {
+            'BR-0001': {
+                sampleInfo: {
+                    type: 'مياه خام',
+                    source: 'محطة المياه الرئيسية',
+                    collection_date: '2024-08-03',
+                    received_date: '2024-08-03',
+                    collector: 'محمد قاسي',
+                    priority: 'عادية'
+                },
+                parameters: [
+                    { name: 'درجة الحرارة', value: 22, unit: '°C', standard: '15-25', status: 'pass', notes: '' },
+                    { name: 'العكارة', value: 3.5, unit: 'NTU', standard: '≤4', status: 'pass', notes: '' },
+                    { name: 'التوصيل الكهربائي', value: 600, unit: 'μS/cm', standard: '≤2500', status: 'pass', notes: '' },
+                    { name: 'الأس الهيدروجيني', value: 7.8, unit: '', standard: '6.5-8.5', status: 'pass', notes: '' },
+                    { name: 'الكلور الحر', value: 0.1, unit: 'mg/L', standard: '0.2-1.0', status: 'fail', notes: 'قيمة منخفضة، قد تحتاج إلى إعادة معالجة.' },
+                    { name: 'النترات', value: 48, unit: 'mg/L', standard: '≤50', status: 'warning', notes: 'قريبة من الحد الأقصى.' },
+                    { name: 'الكوليفورم الكلي', value: 10, unit: 'CFU/100ml', standard: '0', status: 'fail', notes: 'تلوث بكتيري.' }
+                ]
+            },
+            'PR-0002': {
+                sampleInfo: {
+                    type: 'مياه معالجة أولية',
+                    source: 'محطة معالجة الصرف',
+                    collection_date: '2024-08-02',
+                    received_date: '2024-08-02',
+                    collector: 'خالد بن عمر',
+                    priority: 'عالية'
+                },
+                parameters: [
+                    { name: 'درجة الحرارة', value: 20, unit: '°C', standard: '15-25', status: 'pass', notes: '' },
+                    { name: 'العكارة', value: 1.2, unit: 'NTU', standard: '≤4', status: 'pass', notes: '' },
+                    { name: 'الأس الهيدروجيني', value: 7.5, unit: '', standard: '6.5-8.5', status: 'pass', notes: '' },
+                    { name: 'الكوليفورم الكلي', value: 0, unit: 'CFU/100ml', standard: '0', status: 'pass', notes: '' }
+                ]
+            }
+        };
+
+        let complianceChartInstance = null;
+
+        // Load sample data for evaluation
+        function loadSampleForEvaluation() {
+            const sampleCode = document.getElementById('sampleCode').value;
+            const sample = sampleResults[sampleCode];
+
+            if (sample) {
+                // Populate sample info
+                document.getElementById('sampleType').value = sample.sampleInfo.type;
+                document.getElementById('sampleSource').value = sample.sampleInfo.source;
+                document.getElementById('collectionDate').textContent = sample.sampleInfo.collection_date;
+                document.getElementById('receivedDate').textContent = sample.sampleInfo.received_date;
+                document.getElementById('collector').textContent = sample.sampleInfo.collector;
+                document.getElementById('priority').textContent = sample.sampleInfo.priority;
+                document.getElementById('sampleInfo').classList.remove('hidden');
+                document.getElementById('evaluationResults').classList.remove('hidden');
+
+                // Populate parameters table
+                const tbody = document.getElementById('parametersTableBody');
+                tbody.innerHTML = '';
+                let passCount = 0;
+                let failCount = 0;
+                let warningCount = 0;
+
+                sample.parameters.forEach(param => {
+                    const row = `
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${param.name}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${param.value}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${param.standard}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${param.unit}</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="status-badge ${param.status}">
+                                    ${param.status === 'pass' ? '<i class="fas fa-check-circle ml-1"></i> متوافق' : ''}
+                                    ${param.status === 'fail' ? '<i class="fas fa-times-circle ml-1"></i> غير متوافق' : ''}
+                                    ${param.status === 'warning' ? '<i class="fas fa-exclamation-triangle ml-1"></i> تنبيه' : ''}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${param.notes}</td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+
+                    if (param.status === 'pass') passCount++;
+                    else if (param.status === 'fail') failCount++;
+                    else if (param.status === 'warning') warningCount++;
+                });
+
+                // Update overall status
+                const overallStatusText = document.getElementById('overallStatusText');
+                const overallStatusBadge = document.getElementById('overallStatusBadge');
+                const overallStatusMessage = document.getElementById('overallStatusMessage');
+                let overallStatus = 'pass';
+                let message = 'جميع المعايير ضمن الحدود المقبولة.';
+
+                if (failCount > 0) {
+                    overallStatus = 'fail';
+                    message = `يوجد ${failCount} معيار غير متوافق. العينة لا تتوافق مع المعايير المطلوبة.`;
+                } else if (warningCount > 0) {
+                    overallStatus = 'warning';
+                    message = `يوجد ${warningCount} معيار يحتاج إلى انتباه. العينة متوافقة ولكن بعض القيم قريبة من الحدود.`;
+                }
+
+                overallStatusText.textContent = overallStatus === 'pass' ? 'متوافقة' : (overallStatus === 'fail' ? 'غير متوافقة' : 'تحتاج مراجعة');
+                overallStatusBadge.className = `status-badge ${overallStatus}`;
+                overallStatusBadge.innerHTML = overallStatus === 'pass' ? '<i class="fas fa-check-circle ml-1"></i> متوافق' : (overallStatus === 'fail' ? '<i class="fas fa-times-circle ml-1"></i> غير متوافق' : '<i class="fas fa-exclamation-triangle ml-1"></i> تنبيه');
+                overallStatusMessage.textContent = message;
+
+                // Update recommendations
+                const recommendationsTextarea = document.getElementById('recommendations');
+                if (overallStatus === 'fail') {
+                    recommendationsTextarea.value = 'توصية: العينة غير متوافقة مع المعايير. يرجى مراجعة نتائج التحاليل غير المتوافقة واتخاذ الإجراءات التصحيحية اللازمة (مثل إعادة المعالجة أو التخلص الآمن).';
+                } else if (overallStatus === 'warning') {
+                    recommendationsTextarea.value = 'توصية: العينة متوافقة ولكن بعض المعايير قريبة من الحدود. يرجى المراقبة المستمرة لهذه المعايير والنظر في إجراءات وقائية.';
+                } else {
+                    recommendationsTextarea.value = 'توصية: العينة متوافقة تماماً مع المعايير. لا توجد إجراءات فورية مطلوبة.';
+                }
+
+                // Render compliance chart
+                if (complianceChartInstance) {
+                    complianceChartInstance.destroy();
+                }
+                const complianceCtx = document.getElementById('complianceChart').getContext('2d');
+                complianceChartInstance = new Chart(complianceCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['متوافق', 'غير متوافق', 'تنبيه'],
+                        datasets: [{
+                            data: [passCount, failCount, warningCount],
+                            backgroundColor: ['#10b981', '#ef4444', '#f59e0b'],
+                            borderWidth: 1,
+                            borderColor: '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: {
+                                    font: {
+                                        family: 'Cairo'
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed !== null) {
+                                            label += context.parsed;
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+
+            } else {
+                document.getElementById('sampleInfo').classList.add('hidden');
+                document.getElementById('evaluationResults').classList.add('hidden');
+                if (complianceChartInstance) {
+                    complianceChartInstance.destroy();
+                    complianceChartInstance = null;
+                }
+            }
+        }
+
+        // Action functions
+        function generateReport() {
+            const sampleCode = document.getElementById('sampleCode').value;
+            if (sampleCode) {
+                alert(`توليد تقرير للعينة: ${sampleCode}`);
+                // In a real application, this would navigate to the report generation page
+                // and pre-fill it with the sample data.
+                window.location.href = `report.html?sample=${sampleCode}`;
+            } else {
+                alert('يرجى اختيار عينة أولاً لتوليد التقرير.');
+            }
+        }
+
+        function sendForReview() {
+            const sampleCode = document.getElementById('sampleCode').value;
+            if (sampleCode) {
+                alert(`إرسال نتائج العينة ${sampleCode} للمراجعة والاعتماد.`);
+                // In a real application, this would update the sample status in the database
+                // and notify the lab manager.
+            } else {
+                alert('يرجى اختيار عينة أولاً لإرسالها للمراجعة.');
+            }
+        }
+
+        // Sidebar toggle for mobile
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        });
+    </script>
+</body>
+</html>
+

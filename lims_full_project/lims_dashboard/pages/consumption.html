@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استهلاك المواد - نظام LIMS مختبر تحاليل المياه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',
+                        'primary-light': '#3b82f6',
+                        'secondary': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444',
+                        'gray-light': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 right-0 z-50 w-64 bg-primary shadow-lg sidebar-transition">
+        <!-- Logo -->
+        <div class="flex items-center justify-center h-16 bg-primary-light">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fas fa-flask text-white text-2xl"></i>
+                <span class="text-white text-xl font-bold">نظام LIMS</span>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-8">
+            <div class="px-4">
+                <ul class="space-y-2">
+                    <!-- Dashboard -->
+                    <li>
+                        <a href="../dashboard.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tachometer-alt ml-3"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+
+                    <!-- Sample Management -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            إدارة العينات
+                        </div>
+                    </li>
+                    <li>
+                        <a href="sample_form.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-plus-circle ml-3"></i>
+                            <span>تسجيل عينة جديدة</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="sample_list.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-list ml-3"></i>
+                            <span>قائمة العينات</span>
+                        </a>
+                    </li>
+
+                    <!-- Analysis -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التحاليل والنتائج
+                        </div>
+                    </li>
+                    <li>
+                        <a href="result_entry.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-keyboard ml-3"></i>
+                            <span>إدخال النتائج</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="evaluation.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-chart-line ml-3"></i>
+                            <span>تقييم النتائج</span>
+                        </a>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التقارير والمعايير
+                        </div>
+                    </li>
+                    <li>
+                        <a href="report.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-alt ml-3"></i>
+                            <span>التقارير</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standards.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cog ml-3"></i>
+                            <span>إعداد المعايير</span>
+                        </a>
+                    </li>
+
+                    <!-- Administration -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            الإدارة
+                        </div>
+                    </li>
+                    <li>
+                        <a href="users.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-users ml-3"></i>
+                            <span>إدارة المستخدمين</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chemicals.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-vial ml-3"></i>
+                            <span>إدارة المواد الكيميائية</span>
+                        </a>
+                    </li>
+
+                    <!-- Secondary Pages -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            صفحات إضافية
+                        </div>
+                    </li>
+                    <li>
+                        <a href="water_types.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tint ml-3"></i>
+                            <span>إعداد أنواع المياه</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="audit_log.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-history ml-3"></i>
+                            <span>سجل العمليات</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="settings.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cogs ml-3"></i>
+                            <span>إعدادات النظام</span>
+                        </a>
+                    </li>
+
+                    <!-- Advanced Admin Pages -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            صفحات إدارية متقدمة
+                        </div>
+                    </li>
+                    <li>
+                        <a href="roles_permissions.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-user-shield ml-3"></i>
+                            <span>إدارة الصلاحيات</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="consumption.html" class="flex items-center px-4 py-3 text-white bg-primary-light rounded-lg">
+                            <i class="fas fa-chart-pie ml-3"></i>
+                            <span>استهلاك المواد</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="review_results.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-clipboard-check ml-3"></i>
+                            <span>مراجعة النتائج</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- User Info -->
+        <div class="absolute bottom-0 w-full p-4 bg-primary-light">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-primary"></i>
+                </div>
+                <div class="mr-3">
+                    <div class="text-white text-sm font-medium">د. أحمد محمد</div>
+                    <div class="text-blue-200 text-xs">مدير المختبر</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800 mr-4">استهلاك المواد حسب التحاليل</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="text-gray-500 hover:text-gray-700 relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -left-1 bg-danger text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center text-gray-700 hover:text-gray-900">
+                            <span class="ml-2">د. أحمد محمد</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-6">
+            <!-- Consumption Filters -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-filter text-primary ml-2"></i>
+                    فلاتر الاستهلاك
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label for="chemicalFilter" class="block text-sm font-medium text-gray-700 mb-2">
+                            المادة الكيميائية
+                        </label>
+                        <select id="chemicalFilter" onchange="updateConsumptionData()"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="all">جميع المواد</option>
+                            <option value="HCl">حمض الهيدروكلوريك</option>
+                            <option value="NaOH">هيدروكسيد الصوديوم</option>
+                            <option value="NaCl">كلوريد الصوديوم</option>
+                            <option value="Phenolphthalein">مؤشر الفينول فثالين</option>
+                            <option value="Ethanol">الإيثانول</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="analysisTypeFilter" class="block text-sm font-medium text-gray-700 mb-2">
+                            نوع التحليل
+                        </label>
+                        <select id="analysisTypeFilter" onchange="updateConsumptionData()"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="all">جميع التحاليل</option>
+                            <option value="physical">فيزيائية</option>
+                            <option value="chemical">كيميائية</option>
+                            <option value="bacteriological">بكتريولوجية</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="timeRangeFilter" class="block text-sm font-medium text-gray-700 mb-2">
+                            النطاق الزمني
+                        </label>
+                        <select id="timeRangeFilter" onchange="updateConsumptionData()"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="month">الشهر الحالي</option>
+                            <option value="quarter">الربع الحالي</option>
+                            <option value="year">السنة الحالية</option>
+                            <option value="custom">نطاق مخصص</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="customDateRange" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 hidden">
+                    <div>
+                        <label for="startDate" class="block text-sm font-medium text-gray-700 mb-2">من تاريخ</label>
+                        <input type="date" id="startDate" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="endDate" class="block text-sm font-medium text-gray-700 mb-2">إلى تاريخ</label>
+                        <input type="date" id="endDate" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Consumption Summary -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-chart-bar text-primary ml-2"></i>
+                    ملخص الاستهلاك
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                    <div class="p-4 bg-gray-50 rounded-lg">
+                        <p class="text-sm text-gray-600">إجمالي المواد المستهلكة</p>
+                        <p class="text-2xl font-bold text-gray-900" id="totalConsumption">0</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-lg">
+                        <p class="text-sm text-gray-600">أكثر المواد استهلاكاً</p>
+                        <p class="text-2xl font-bold text-gray-900" id="topChemical">-</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-lg">
+                        <p class="text-sm text-gray-600">أكثر التحاليل استهلاكاً</p>
+                        <p class="text-2xl font-bold text-gray-900" id="topAnalysis">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Consumption Chart -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-chart-pie text-primary ml-2"></i>
+                    رسم بياني للاستهلاك
+                </h3>
+                <canvas id="consumptionChart"></canvas>
+            </div>
+
+            <!-- Consumption Details Table -->
+            <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-table text-primary ml-2"></i>
+                    تفاصيل الاستهلاك
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المادة الكيميائية</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">نوع التحليل</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الكمية المستهلكة</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">تاريخ الاستهلاك</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="consumptionTableBody">
+                            <!-- Consumption data will be populated here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Export Button -->
+                <div class="mt-6 text-left">
+                    <button onclick="exportConsumptionData()"
+                        class="bg-secondary text-white px-4 py-2 rounded-md hover:bg-green-600 transition-colors duration-200">
+                        <i class="fas fa-download ml-2"></i>
+                        تصدير البيانات
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let consumptionData = [
+            { chemical: 'حمض الهيدروكلوريك', analysisType: 'كيميائية', quantity: 0.1, unit: 'l', date: '2025-02-01' },
+            { chemical: 'هيدروكسيد الصوديوم', analysisType: 'كيميائية', quantity: 0.05, unit: 'kg', date: '2025-02-05' },
+            { chemical: 'كلوريد الصوديوم', analysisType: 'فيزيائية', quantity: 0.2, unit: 'kg', date: '2025-02-10' },
+            { chemical: 'حمض الهيدروكلوريك', analysisType: 'كيميائية', quantity: 0.15, unit: 'l', date: '2025-02-15' },
+            { chemical: 'الإيثانول', analysisType: 'بكتريولوجية', quantity: 0.5, unit: 'l', date: '2025-02-20' },
+            { chemical: 'هيدروكسيد الصوديوم', analysisType: 'كيميائية', quantity: 0.08, unit: 'kg', date: '2025-03-01' },
+            { chemical: 'حمض الهيدروكلوريك', analysisType: 'كيميائية', quantity: 0.1, unit: 'l', date: '2025-03-05' },
+            { chemical: 'كلوريد الصوديوم', analysisType: 'فيزيائية', quantity: 0.1, unit: 'kg', date: '2025-03-10' },
+        ];
+
+        let consumptionChart;
+
+        function updateConsumptionData() {
+            const chemicalFilter = document.getElementById('chemicalFilter').value;
+            const analysisTypeFilter = document.getElementById('analysisTypeFilter').value;
+            const timeRangeFilter = document.getElementById('timeRangeFilter').value;
+            const customDateRangeDiv = document.getElementById('customDateRange');
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+
+            customDateRangeDiv.classList.toggle('hidden', timeRangeFilter !== 'custom');
+
+            let filteredData = consumptionData.filter(item => {
+                const matchesChemical = chemicalFilter === 'all' || item.chemical === chemicalFilter;
+                const matchesAnalysisType = analysisTypeFilter === 'all' || item.analysisType === analysisTypeFilter;
+                
+                let matchesTimeRange = true;
+                const itemDate = new Date(item.date);
+                const today = new Date();
+
+                if (timeRangeFilter === 'month') {
+                    matchesTimeRange = itemDate.getMonth() === today.getMonth() && itemDate.getFullYear() === today.getFullYear();
+                } else if (timeRangeFilter === 'quarter') {
+                    const currentQuarter = Math.floor(today.getMonth() / 3);
+                    const itemQuarter = Math.floor(itemDate.getMonth() / 3);
+                    matchesTimeRange = itemQuarter === currentQuarter && itemDate.getFullYear() === today.getFullYear();
+                } else if (timeRangeFilter === 'year') {
+                    matchesTimeRange = itemDate.getFullYear() === today.getFullYear();
+                } else if (timeRangeFilter === 'custom') {
+                    const start = startDate ? new Date(startDate) : null;
+                    const end = endDate ? new Date(endDate) : null;
+                    matchesTimeRange = (!start || itemDate >= start) && (!end || itemDate <= end);
+                }
+
+                return matchesChemical && matchesAnalysisType && matchesTimeRange;
+            });
+
+            renderConsumptionSummary(filteredData);
+            renderConsumptionChart(filteredData);
+            renderConsumptionTable(filteredData);
+        }
+
+        function renderConsumptionSummary(data) {
+            const totalConsumption = data.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('totalConsumption').textContent = `${totalConsumption.toFixed(2)} وحدة`;
+
+            const chemicalCounts = {};
+            data.forEach(item => {
+                chemicalCounts[item.chemical] = (chemicalCounts[item.chemical] || 0) + item.quantity;
+            });
+            const topChemical = Object.keys(chemicalCounts).sort((a, b) => chemicalCounts[b] - chemicalCounts[a])[0] || '-';
+            document.getElementById('topChemical').textContent = topChemical;
+
+            const analysisCounts = {};
+            data.forEach(item => {
+                analysisCounts[item.analysisType] = (analysisCounts[item.analysisType] || 0) + item.quantity;
+            });
+            const topAnalysis = Object.keys(analysisCounts).sort((a, b) => analysisCounts[b] - analysisCounts[a])[0] || '-';
+            document.getElementById('topAnalysis').textContent = topAnalysis;
+        }
+
+        function renderConsumptionChart(data) {
+            const ctx = document.getElementById('consumptionChart').getContext('2d');
+            
+            const chemicalLabels = [...new Set(data.map(item => item.chemical))];
+            const chemicalQuantities = chemicalLabels.map(label => 
+                data.filter(item => item.chemical === label).reduce((sum, item) => sum + item.quantity, 0)
+            );
+
+            if (consumptionChart) {
+                consumptionChart.destroy();
+            }
+
+            consumptionChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: chemicalLabels,
+                    datasets: [{
+                        label: 'الكمية المستهلكة',
+                        data: chemicalQuantities,
+                        backgroundColor: [
+                            'rgba(59, 130, 246, 0.6)', // primary-light
+                            'rgba(16, 185, 129, 0.6)', // secondary
+                            'rgba(245, 158, 11, 0.6)', // warning
+                            'rgba(239, 68, 68, 0.6)',  // danger
+                            'rgba(75, 192, 192, 0.6)',
+                            'rgba(153, 102, 255, 0.6)',
+                            'rgba(255, 159, 64, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(59, 130, 246, 1)',
+                            'rgba(16, 185, 129, 1)',
+                            'rgba(245, 158, 11, 1)',
+                            'rgba(239, 68, 68, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(153, 102, 255, 1)',
+                            'rgba(255, 159, 64, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'الكمية المستهلكة'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'المادة الكيميائية'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderConsumptionTable(data) {
+            const tbody = document.getElementById('consumptionTableBody');
+            tbody.innerHTML = '';
+            data.forEach(item => {
+                const row = `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${item.chemical}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${item.analysisType}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${item.quantity} ${item.unit}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${item.date}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function exportConsumptionData() {
+            const data = consumptionData; // Use the currently filtered data for export
+            const csvRows = [];
+            const headers = ['المادة الكيميائية', 'نوع التحليل', 'الكمية المستهلكة', 'تاريخ الاستهلاك'];
+            csvRows.push(headers.join(','));
+
+            for (const item of data) {
+                const values = [
+                    item.chemical,
+                    item.analysisType,
+                    `${item.quantity} ${item.unit}`,
+                    item.date
+                ];
+                csvRows.push(values.join(','));
+            }
+
+            const csvString = csvRows.join('\n');
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute('download', 'consumption_report.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Initial load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateConsumptionData();
+            document.getElementById('timeRangeFilter').addEventListener('change', updateConsumptionData);
+            document.getElementById('startDate').addEventListener('change', updateConsumptionData);
+            document.getElementById('endDate').addEventListener('change', updateConsumptionData);
+        });
+
+        // Sidebar toggle for mobile
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        });
+    </script>
+</body>
+</html>
+

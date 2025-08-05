@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وصول غير مصرح - نظام LIMS مختبر تحاليل المياه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',
+                        'primary-light': '#3b82f6',
+                        'secondary': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444',
+                        'gray-light': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-red-50 to-orange-100 min-h-screen flex items-center justify-center">
+    <div class="max-w-md w-full mx-auto text-center fade-in">
+        <!-- Logo -->
+        <div class="mb-8">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-danger rounded-full mb-4 shake">
+                <i class="fas fa-shield-alt text-white text-3xl"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-primary">نظام LIMS</h1>
+            <p class="text-gray-600">مختبر تحاليل المياه</p>
+        </div>
+
+        <!-- Unauthorized Access -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-6">
+            <div class="text-6xl font-bold text-danger mb-4">
+                <i class="fas fa-ban"></i>
+            </div>
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">وصول غير مصرح</h2>
+            <p class="text-gray-600 mb-6">
+                عذراً، ليس لديك الصلاحية للوصول إلى هذه الصفحة.
+                يرجى التواصل مع مدير النظام للحصول على الصلاحيات المطلوبة.
+            </p>
+            
+            <!-- User Info -->
+            <div class="bg-gray-50 rounded-lg p-4 mb-6">
+                <div class="flex items-center justify-center mb-2">
+                    <div class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-gray-600"></i>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600">المستخدم الحالي</p>
+                <p class="font-semibold text-gray-800" id="currentUser">غير محدد</p>
+                <p class="text-xs text-gray-500" id="userRole">الدور: غير محدد</p>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="space-y-3">
+                <a href="dashboard.html" 
+                   class="w-full bg-primary text-white px-6 py-3 rounded-md hover:bg-primary-light transition-colors duration-200 inline-flex items-center justify-center">
+                    <i class="fas fa-home ml-2"></i>
+                    العودة إلى لوحة التحكم
+                </a>
+                <a href="login.html" 
+                   class="w-full bg-secondary text-white px-6 py-3 rounded-md hover:bg-green-600 transition-colors duration-200 inline-flex items-center justify-center">
+                    <i class="fas fa-sign-in-alt ml-2"></i>
+                    تسجيل الدخول بحساب آخر
+                </a>
+                <button onclick="history.back()" 
+                        class="w-full bg-gray-500 text-white px-6 py-3 rounded-md hover:bg-gray-600 transition-colors duration-200 inline-flex items-center justify-center">
+                    <i class="fas fa-arrow-right ml-2"></i>
+                    العودة إلى الصفحة السابقة
+                </button>
+            </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">تحتاج مساعدة؟</h3>
+            <div class="space-y-3 text-sm">
+                <div class="flex items-center justify-center">
+                    <i class="fas fa-user-shield text-primary ml-2"></i>
+                    <span>مدير النظام: د. أحمد محمد</span>
+                </div>
+                <div class="flex items-center justify-center">
+                    <i class="fas fa-envelope text-primary ml-2"></i>
+                    <span>admin@waterlab.sa</span>
+                </div>
+                <div class="flex items-center justify-center">
+                    <i class="fas fa-phone text-primary ml-2"></i>
+                    <span>+966-11-1234567</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2025 نظام LIMS - مختبر تحاليل المياه. جميع الحقوق محفوظة.</p>
+        </div>
+    </div>
+
+    <script>
+        // Get current user info from session storage or local storage
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = localStorage.getItem('currentUser') || 'غير محدد';
+            const userRole = localStorage.getItem('userRole') || 'غير محدد';
+            
+            document.getElementById('currentUser').textContent = currentUser;
+            document.getElementById('userRole').textContent = 'الدور: ' + userRole;
+        });
+    </script>
+</body>
+</html>
+

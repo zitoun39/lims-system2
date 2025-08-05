@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المواد الكيميائية - نظام LIMS مختبر تحاليل المياه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',
+                        'primary-light': '#3b82f6',
+                        'secondary': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444',
+                        'gray-light': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal {
+            transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+        }
+        .modal.hidden { opacity: 0; visibility: hidden; }
+        .modal.visible { opacity: 1; visibility: visible; }
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        .status-badge.available { background-color: #d1fae5; color: #065f46; }
+        .status-badge.low { background-color: #fffbeb; color: #92400e; }
+        .status-badge.expired { background-color: #fee2e2; color: #991b1b; }
+        .status-badge.out { background-color: #f3f4f6; color: #374151; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 right-0 z-50 w-64 bg-primary shadow-lg sidebar-transition">
+        <!-- Logo -->
+        <div class="flex items-center justify-center h-16 bg-primary-light">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fas fa-flask text-white text-2xl"></i>
+                <span class="text-white text-xl font-bold">نظام LIMS</span>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-8">
+            <div class="px-4">
+                <ul class="space-y-2">
+                    <!-- Dashboard -->
+                    <li>
+                        <a href="../dashboard.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tachometer-alt ml-3"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+
+                    <!-- Sample Management -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            إدارة العينات
+                        </div>
+                    </li>
+                    <li>
+                        <a href="sample_form.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-plus-circle ml-3"></i>
+                            <span>تسجيل عينة جديدة</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="sample_list.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-list ml-3"></i>
+                            <span>قائمة العينات</span>
+                        </a>
+                    </li>
+
+                    <!-- Analysis -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التحاليل والنتائج
+                        </div>
+                    </li>
+                    <li>
+                        <a href="result_entry.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-keyboard ml-3"></i>
+                            <span>إدخال النتائج</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="evaluation.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-chart-line ml-3"></i>
+                            <span>تقييم النتائج</span>
+                        </a>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التقارير والمعايير
+                        </div>
+                    </li>
+                    <li>
+                        <a href="report.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-alt ml-3"></i>
+                            <span>التقارير</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standards.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cog ml-3"></i>
+                            <span>إعداد المعايير</span>
+                        </a>
+                    </li>
+
+                    <!-- Administration -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            الإدارة
+                        </div>
+                    </li>
+                    <li>
+                        <a href="users.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-users ml-3"></i>
+                            <span>إدارة المستخدمين</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chemicals.html" class="flex items-center px-4 py-3 text-white bg-primary-light rounded-lg">
+                            <i class="fas fa-vial ml-3"></i>
+                            <span>إدارة المواد الكيميائية</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- User Info -->
+        <div class="absolute bottom-0 w-full p-4 bg-primary-light">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-primary"></i>
+                </div>
+                <div class="mr-3">
+                    <div class="text-white text-sm font-medium">د. أحمد محمد</div>
+                    <div class="text-blue-200 text-xs">مدير المختبر</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800 mr-4">إدارة المواد الكيميائية</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="text-gray-500 hover:text-gray-700 relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -left-1 bg-danger text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center text-gray-700 hover:text-gray-900">
+                            <span class="ml-2">د. أحمد محمد</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-6">
+            <!-- Inventory Summary -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                            <i class="fas fa-vials text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">إجمالي المواد</p>
+                            <p class="text-2xl font-bold text-gray-900">47</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-green-100 text-green-600">
+                            <i class="fas fa-check-circle text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">متوفرة</p>
+                            <p class="text-2xl font-bold text-gray-900">32</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                            <i class="fas fa-exclamation-triangle text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">مخزون منخفض</p>
+                            <p class="text-2xl font-bold text-gray-900">8</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-red-100 text-red-600">
+                            <i class="fas fa-times-circle text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">منتهية الصلاحية</p>
+                            <p class="text-2xl font-bold text-gray-900">7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chemicals Management -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                        <i class="fas fa-vial text-primary ml-2"></i>
+                        قائمة المواد الكيميائية
+                    </h3>
+                    <button onclick="openAddChemicalModal()"
+                        class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-light transition-colors duration-200">
+                        <i class="fas fa-plus ml-2"></i>
+                        إضافة مادة كيميائية
+                    </button>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="mb-4 flex space-x-4 space-x-reverse">
+                    <input type="text" id="chemicalSearch" onkeyup="filterChemicals()"
+                        placeholder="بحث باسم المادة أو الرمز..."
+                        class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    <select id="chemicalCategoryFilter" onchange="filterChemicals()"
+                        class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="all">جميع الفئات</option>
+                        <option value="acids">أحماض</option>
+                        <option value="bases">قواعد</option>
+                        <option value="salts">أملاح</option>
+                        <option value="indicators">مؤشرات</option>
+                        <option value="solvents">مذيبات</option>
+                        <option value="buffers">محاليل منظمة</option>
+                    </select>
+                    <select id="chemicalStatusFilter" onchange="filterChemicals()"
+                        class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="all">جميع الحالات</option>
+                        <option value="available">متوفرة</option>
+                        <option value="low">مخزون منخفض</option>
+                        <option value="expired">منتهية الصلاحية</option>
+                        <option value="out">نفدت</option>
+                    </select>
+                </div>
+
+                <!-- Chemicals Table -->
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">اسم المادة</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الرمز الكيميائي</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الفئة</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الكمية المتوفرة</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">تاريخ الانتهاء</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحالة</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="chemicalsTableBody">
+                            <!-- Chemical rows will be populated here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center mt-4">
+                    <nav class="relative z-0 inline-flex shadow-sm -space-x-px" aria-label="Pagination">
+                        <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                            <span class="sr-only">Previous</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="#" aria-current="page" class="z-10 bg-primary-light border-primary text-white relative inline-flex items-center px-4 py-2 text-sm font-medium">
+                            1
+                        </a>
+                        <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            2
+                        </a>
+                        <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            3
+                        </a>
+                        <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                            <span class="sr-only">Next</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Chemical Modal -->
+    <div id="chemicalModal" class="modal fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-lg mx-auto fade-in">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4" id="modalTitle">إضافة مادة كيميائية جديدة</h3>
+            <form id="chemicalForm">
+                <input type="hidden" id="chemicalId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="chemicalName" class="block text-sm font-medium text-gray-700 mb-2">اسم المادة</label>
+                        <input type="text" id="chemicalName" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="chemicalFormula" class="block text-sm font-medium text-gray-700 mb-2">الرمز الكيميائي</label>
+                        <input type="text" id="chemicalFormula"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="chemicalCategory" class="block text-sm font-medium text-gray-700 mb-2">الفئة</label>
+                        <select id="chemicalCategory" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="acids">أحماض</option>
+                            <option value="bases">قواعد</option>
+                            <option value="salts">أملاح</option>
+                            <option value="indicators">مؤشرات</option>
+                            <option value="solvents">مذيبات</option>
+                            <option value="buffers">محاليل منظمة</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="chemicalUnit" class="block text-sm font-medium text-gray-700 mb-2">الوحدة</label>
+                        <select id="chemicalUnit" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="ml">مل</option>
+                            <option value="l">لتر</option>
+                            <option value="g">جرام</option>
+                            <option value="kg">كيلوجرام</option>
+                            <option value="bottles">زجاجات</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="chemicalQuantity" class="block text-sm font-medium text-gray-700 mb-2">الكمية المتوفرة</label>
+                        <input type="number" step="0.01" id="chemicalQuantity" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="chemicalMinQuantity" class="block text-sm font-medium text-gray-700 mb-2">الحد الأدنى للمخزون</label>
+                        <input type="number" step="0.01" id="chemicalMinQuantity" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="chemicalExpiryDate" class="block text-sm font-medium text-gray-700 mb-2">تاريخ الانتهاء</label>
+                        <input type="date" id="chemicalExpiryDate"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="chemicalSupplier" class="block text-sm font-medium text-gray-700 mb-2">المورد</label>
+                        <input type="text" id="chemicalSupplier"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="chemicalNotes" class="block text-sm font-medium text-gray-700 mb-2">ملاحظات</label>
+                    <textarea id="chemicalNotes" rows="3"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                </div>
+                <div class="flex justify-end space-x-4 space-x-reverse">
+                    <button type="button" onclick="closeChemicalModal()"
+                        class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors duration-200">
+                        إلغاء
+                    </button>
+                    <button type="submit"
+                        class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-light transition-colors duration-200">
+                        حفظ المادة
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let chemicals = [
+            { id: 1, name: 'حمض الهيدروكلوريك', formula: 'HCl', category: 'acids', quantity: 2.5, minQuantity: 1, unit: 'l', expiryDate: '2024-12-31', supplier: 'شركة الكيماويات المتقدمة', notes: 'تركيز 37%' },
+            { id: 2, name: 'هيدروكسيد الصوديوم', formula: 'NaOH', category: 'bases', quantity: 0.5, minQuantity: 1, unit: 'kg', expiryDate: '2024-10-15', supplier: 'مختبرات الشرق', notes: 'نقاوة 99%' },
+            { id: 3, name: 'كلوريد الصوديوم', formula: 'NaCl', category: 'salts', quantity: 5, minQuantity: 2, unit: 'kg', expiryDate: '2025-06-30', supplier: 'شركة الكيماويات المتقدمة', notes: 'درجة تحليلية' },
+            { id: 4, name: 'مؤشر الفينول فثالين', formula: 'C20H14O4', category: 'indicators', quantity: 0.1, minQuantity: 0.2, unit: 'bottles', expiryDate: '2023-08-01', supplier: 'مختبرات الشرق', notes: 'منتهي الصلاحية' },
+            { id: 5, name: 'الإيثانول', formula: 'C2H5OH', category: 'solvents', quantity: 3, minQuantity: 1, unit: 'l', expiryDate: '2025-03-15', supplier: 'شركة المذيبات الطبية', notes: 'نقاوة 95%' }
+        ];
+
+        function getChemicalStatus(chemical) {
+            const today = new Date();
+            const expiryDate = new Date(chemical.expiryDate);
+            
+            if (expiryDate < today) {
+                return 'expired';
+            } else if (chemical.quantity <= 0) {
+                return 'out';
+            } else if (chemical.quantity <= chemical.minQuantity) {
+                return 'low';
+            } else {
+                return 'available';
+            }
+        }
+
+        function getStatusText(status) {
+            switch (status) {
+                case 'available': return 'متوفرة';
+                case 'low': return 'مخزون منخفض';
+                case 'expired': return 'منتهية الصلاحية';
+                case 'out': return 'نفدت';
+                default: return 'غير محدد';
+            }
+        }
+
+        function renderChemicals() {
+            const tbody = document.getElementById('chemicalsTableBody');
+            tbody.innerHTML = '';
+            const searchTerm = document.getElementById('chemicalSearch').value.toLowerCase();
+            const categoryFilter = document.getElementById('chemicalCategoryFilter').value;
+            const statusFilter = document.getElementById('chemicalStatusFilter').value;
+
+            const filteredChemicals = chemicals.filter(chemical => {
+                const matchesSearch = chemical.name.toLowerCase().includes(searchTerm) || 
+                                    chemical.formula.toLowerCase().includes(searchTerm);
+                const matchesCategory = categoryFilter === 'all' || chemical.category === categoryFilter;
+                const status = getChemicalStatus(chemical);
+                const matchesStatus = statusFilter === 'all' || status === statusFilter;
+                return matchesSearch && matchesCategory && matchesStatus;
+            });
+
+            filteredChemicals.forEach(chemical => {
+                const status = getChemicalStatus(chemical);
+                const statusText = getStatusText(status);
+                const categoryText = getCategoryText(chemical.category);
+                
+                const row = `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${chemical.name}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${chemical.formula}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${categoryText}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${chemical.quantity} ${chemical.unit}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${chemical.expiryDate}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="status-badge ${status}">${statusText}</span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                            <button onclick="editChemical(${chemical.id})" class="text-primary hover:text-primary-light ml-2">
+                                <i class="fas fa-edit"></i> تعديل
+                            </button>
+                            <button onclick="deleteChemical(${chemical.id})" class="text-danger hover:text-red-700">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function getCategoryText(category) {
+            const categories = {
+                'acids': 'أحماض',
+                'bases': 'قواعد',
+                'salts': 'أملاح',
+                'indicators': 'مؤشرات',
+                'solvents': 'مذيبات',
+                'buffers': 'محاليل منظمة'
+            };
+            return categories[category] || category;
+        }
+
+        function filterChemicals() {
+            renderChemicals();
+        }
+
+        function openAddChemicalModal() {
+            document.getElementById('modalTitle').textContent = 'إضافة مادة كيميائية جديدة';
+            document.getElementById('chemicalId').value = '';
+            document.getElementById('chemicalForm').reset();
+            document.getElementById('chemicalModal').classList.remove('hidden');
+            document.getElementById('chemicalModal').classList.add('visible');
+        }
+
+        function closeChemicalModal() {
+            document.getElementById('chemicalModal').classList.remove('visible');
+            document.getElementById('chemicalModal').classList.add('hidden');
+        }
+
+        function editChemical(id) {
+            const chemical = chemicals.find(c => c.id === id);
+            if (chemical) {
+                document.getElementById('modalTitle').textContent = 'تعديل مادة كيميائية';
+                document.getElementById('chemicalId').value = chemical.id;
+                document.getElementById('chemicalName').value = chemical.name;
+                document.getElementById('chemicalFormula').value = chemical.formula;
+                document.getElementById('chemicalCategory').value = chemical.category;
+                document.getElementById('chemicalQuantity').value = chemical.quantity;
+                document.getElementById('chemicalMinQuantity').value = chemical.minQuantity;
+                document.getElementById('chemicalUnit').value = chemical.unit;
+                document.getElementById('chemicalExpiryDate').value = chemical.expiryDate;
+                document.getElementById('chemicalSupplier').value = chemical.supplier;
+                document.getElementById('chemicalNotes').value = chemical.notes;
+                document.getElementById('chemicalModal').classList.remove('hidden');
+                document.getElementById('chemicalModal').classList.add('visible');
+            }
+        }
+
+        document.getElementById('chemicalForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const chemicalId = document.getElementById('chemicalId').value;
+            const name = document.getElementById('chemicalName').value;
+            const formula = document.getElementById('chemicalFormula').value;
+            const category = document.getElementById('chemicalCategory').value;
+            const quantity = parseFloat(document.getElementById('chemicalQuantity').value);
+            const minQuantity = parseFloat(document.getElementById('chemicalMinQuantity').value);
+            const unit = document.getElementById('chemicalUnit').value;
+            const expiryDate = document.getElementById('chemicalExpiryDate').value;
+            const supplier = document.getElementById('chemicalSupplier').value;
+            const notes = document.getElementById('chemicalNotes').value;
+
+            if (chemicalId) {
+                // Edit existing chemical
+                const chemicalIndex = chemicals.findIndex(c => c.id == chemicalId);
+                if (chemicalIndex !== -1) {
+                    chemicals[chemicalIndex] = {
+                        ...chemicals[chemicalIndex],
+                        name, formula, category, quantity, minQuantity, unit, expiryDate, supplier, notes
+                    };
+                }
+            } else {
+                // Add new chemical
+                const newId = chemicals.length > 0 ? Math.max(...chemicals.map(c => c.id)) + 1 : 1;
+                chemicals.push({
+                    id: newId, name, formula, category, quantity, minQuantity, unit, expiryDate, supplier, notes
+                });
+            }
+            renderChemicals();
+            closeChemicalModal();
+        });
+
+        function deleteChemical(id) {
+            if (confirm('هل أنت متأكد أنك تريد حذف هذه المادة الكيميائية؟')) {
+                chemicals = chemicals.filter(chemical => chemical.id !== id);
+                renderChemicals();
+            }
+        }
+
+        // Initial render
+        document.addEventListener('DOMContentLoaded', renderChemicals);
+
+        // Sidebar toggle for mobile
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        });
+    </script>
+</body>
+</html>
+

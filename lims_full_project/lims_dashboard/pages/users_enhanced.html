@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المستخدمين - نظام LIMS مختبر تحاليل المياه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',
+                        'primary-light': '#3b82f6',
+                        'secondary': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444',
+                        'gray-light': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 right-0 z-50 w-64 bg-primary shadow-lg sidebar-transition">
+        <!-- Logo -->
+        <div class="flex items-center justify-center h-16 bg-primary-light">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fas fa-flask text-white text-2xl"></i>
+                <span class="text-white text-xl font-bold">نظام LIMS</span>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-8">
+            <div class="px-4">
+                <ul class="space-y-2">
+                    <!-- Dashboard -->
+                    <li>
+                        <a href="../dashboard.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tachometer-alt ml-3"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+
+                    <!-- Sample Management -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            إدارة العينات
+                        </div>
+                    </li>
+                    <li>
+                        <a href="sample_form_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-plus-circle ml-3"></i>
+                            <span>تسجيل عينة جديدة</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="sample_list_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-list ml-3"></i>
+                            <span>قائمة العينات</span>
+                        </a>
+                    </li>
+
+                    <!-- Analysis -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التحاليل والنتائج
+                        </div>
+                    </li>
+                    <li>
+                        <a href="result_entry_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-keyboard ml-3"></i>
+                            <span>إدخال النتائج</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="evaluation_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-chart-line ml-3"></i>
+                            <span>تقييم النتائج</span>
+                        </a>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التقارير والمعايير
+                        </div>
+                    </li>
+                    <li>
+                        <a href="report_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-alt ml-3"></i>
+                            <span>التقارير</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standards_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cog ml-3"></i>
+                            <span>إعداد المعايير</span>
+                        </a>
+                    </li>
+
+                    <!-- Administration -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            الإدارة
+                        </div>
+                    </li>
+                    <li>
+                        <a href="users_enhanced.html" class="flex items-center px-4 py-3 text-white bg-primary-light rounded-lg">
+                            <i class="fas fa-users ml-3"></i>
+                            <span>إدارة المستخدمين</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chemical_management_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-vial ml-3"></i>
+                            <span>إدارة المواد الكيميائية</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- User Info -->
+        <div class="absolute bottom-0 w-full p-4 bg-primary-light">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-primary"></i>
+                </div>
+                <div class="mr-3">
+                    <div class="text-white text-sm font-medium">د. أحمد محمد</div>
+                    <div class="text-blue-200 text-xs">مدير المختبر</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800 mr-4">إدارة المستخدمين</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- Add New User Button -->
+                    <button onclick="openUserModal()" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-light transition-colors duration-200">
+                        <i class="fas fa-plus ml-2"></i>
+                        مستخدم جديد
+                    </button>
+                    
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="text-gray-500 hover:text-gray-700 relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -left-1 bg-danger text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center text-gray-700 hover:text-gray-900">
+                            <span class="ml-2">د. أحمد محمد</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-6">
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-blue-100 text-primary">
+                            <i class="fas fa-users text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">إجمالي المستخدمين</p>
+                            <p class="text-2xl font-bold text-gray-900" id="totalUsers">12</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-green-100 text-secondary">
+                            <i class="fas fa-user-check text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">نشط</p>
+                            <p class="text-2xl font-bold text-gray-900" id="activeUsers">10</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-yellow-100 text-warning">
+                            <i class="fas fa-user-clock text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">معلق</p>
+                            <p class="text-2xl font-bold text-gray-900" id="pendingUsers">2</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-purple-100 text-purple-600">
+                            <i class="fas fa-user-shield text-xl"></i>
+                        </div>
+                        <div class="mr-4">
+                            <p class="text-sm font-medium text-gray-600">المديرين</p>
+                            <p class="text-2xl font-bold text-gray-900" id="adminUsers">3</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roles and Permissions Overview -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- Roles -->
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-user-tag text-primary ml-2"></i>
+                        الأدوار
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                            <span class="font-medium">مدير النظام</span>
+                            <span class="bg-primary text-white px-2 py-1 rounded text-sm">3 مستخدمين</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                            <span class="font-medium">مدير المختبر</span>
+                            <span class="bg-secondary text-white px-2 py-1 rounded text-sm">2 مستخدمين</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                            <span class="font-medium">محلل</span>
+                            <span class="bg-warning text-white px-2 py-1 rounded text-sm">5 مستخدمين</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                            <span class="font-medium">فني مختبر</span>
+                            <span class="bg-gray-500 text-white px-2 py-1 rounded text-sm">2 مستخدمين</span>
+                        </div>
+                    </div>
+                    <button onclick="manageRoles()" class="mt-4 w-full bg-gray-100 text-gray-700 py-2 rounded hover:bg-gray-200">
+                        إدارة الأدوار والصلاحيات
+                    </button>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-history text-primary ml-2"></i>
+                        النشاط الأخير
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-gray-50 rounded">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center ml-3">
+                                <i class="fas fa-user-plus text-green-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium">تم إضافة مستخدم جديد</p>
+                                <p class="text-xs text-gray-500">م. سارة أحمد - منذ ساعتين</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-gray-50 rounded">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center ml-3">
+                                <i class="fas fa-user-edit text-blue-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium">تم تحديث صلاحيات</p>
+                                <p class="text-xs text-gray-500">أ. محمد علي - منذ 4 ساعات</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-gray-50 rounded">
+                            <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center ml-3">
+                                <i class="fas fa-user-clock text-yellow-600 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium">تم تعليق حساب</p>
+                                <p class="text-xs text-gray-500">د. خالد حسن - منذ يوم</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="bg-white rounded-lg shadow-md fade-in">
+                <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                    <h3 class="text-lg font-semibold text-gray-800">قائمة المستخدمين</h3>
+                    <div class="flex space-x-2 space-x-reverse">
+                        <!-- Search -->
+                        <div class="relative">
+                            <input type="text" id="searchUsers" placeholder="البحث عن مستخدم..."
+                                class="pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                        <!-- Filter by Role -->
+                        <select id="filterRole" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">جميع الأدوار</option>
+                            <option value="1">مدير النظام</option>
+                            <option value="2">مدير المختبر</option>
+                            <option value="3">محلل</option>
+                            <option value="4">فني مختبر</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200" id="usersTable">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">المستخدم</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الدور</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">البريد الإلكتروني</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">آخر دخول</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الحالة</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="usersTableBody">
+                            <!-- User data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- User Modal -->
+    <div id="userModal" class="modal">
+        <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-screen overflow-y-auto">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-800" id="modalTitle">إضافة مستخدم جديد</h3>
+            </div>
+            
+            <form id="userForm" class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Name -->
+                    <div>
+                        <label for="userName" class="block text-sm font-medium text-gray-700 mb-2">
+                            الاسم الكامل <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="userName" name="name" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="userEmail" class="block text-sm font-medium text-gray-700 mb-2">
+                            البريد الإلكتروني <span class="text-red-500">*</span>
+                        </label>
+                        <input type="email" id="userEmail" name="email" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+
+                    <!-- Role -->
+                    <div>
+                        <label for="userRole" class="block text-sm font-medium text-gray-700 mb-2">
+                            الدور <span class="text-red-500">*</span>
+                        </label>
+                        <select id="userRole" name="role_id" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">اختر الدور</option>
+                            <option value="1">مدير النظام</option>
+                            <option value="2">مدير المختبر</option>
+                            <option value="3">محلل</option>
+                            <option value="4">فني مختبر</option>
+                        </select>
+                    </div>
+
+                    <!-- Phone -->
+                    <div>
+                        <label for="userPhone" class="block text-sm font-medium text-gray-700 mb-2">
+                            رقم الهاتف
+                        </label>
+                        <input type="tel" id="userPhone" name="phone"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+
+                    <!-- Password (for new users) -->
+                    <div id="passwordField">
+                        <label for="userPassword" class="block text-sm font-medium text-gray-700 mb-2">
+                            كلمة المرور <span class="text-red-500">*</span>
+                        </label>
+                        <input type="password" id="userPassword" name="password" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div id="confirmPasswordField">
+                        <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">
+                            تأكيد كلمة المرور <span class="text-red-500">*</span>
+                        </label>
+                        <input type="password" id="confirmPassword" name="confirm_password" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+                </div>
+
+                <!-- Permissions -->
+                <div class="mt-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-3">الصلاحيات</label>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="permissionsList">
+                        <!-- Permissions will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-4 space-x-reverse mt-6 pt-6 border-t border-gray-200">
+                    <button type="button" onclick="closeUserModal()"
+                        class="px-6 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors duration-200">
+                        إلغاء
+                    </button>
+                    <button type="submit"
+                        class="px-6 py-2 bg-primary text-white rounded-md hover:bg-primary-light focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-200">
+                        <i class="fas fa-save ml-2"></i>
+                        حفظ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        const userData = [
+            {
+                id: 1,
+                name: 'د. أحمد محمد',
+                email: 'ahmed.mohamed@lab.com',
+                role_id: 1,
+                role_name: 'مدير النظام',
+                phone: '+20123456789',
+                last_login: '2024-08-03 09:30',
+                status: 'active'
+            },
+            {
+                id: 2,
+                name: 'م. سارة أحمد',
+                email: 'sara.ahmed@lab.com',
+                role_id: 2,
+                role_name: 'مدير المختبر',
+                phone: '+20123456788',
+                last_login: '2024-08-03 08:15',
+                status: 'active'
+            },
+            {
+                id: 3,
+                name: 'أ. محمد علي',
+                email: 'mohamed.ali@lab.com',
+                role_id: 3,
+                role_name: 'محلل',
+                phone: '+20123456787',
+                last_login: '2024-08-02 16:45',
+                status: 'active'
+            },
+            {
+                id: 4,
+                name: 'د. فاطمة حسن',
+                email: 'fatma.hassan@lab.com',
+                role_id: 3,
+                role_name: 'محلل',
+                phone: '+20123456786',
+                last_login: '2024-08-03 07:20',
+                status: 'active'
+            },
+            {
+                id: 5,
+                name: 'أ. خالد حسن',
+                email: 'khaled.hassan@lab.com',
+                role_id: 4,
+                role_name: 'فني مختبر',
+                phone: '+20123456785',
+                last_login: '2024-08-01 14:30',
+                status: 'suspended'
+            }
+        ];
+
+        const permissions = [
+            { id: 1, name: 'إدارة العينات' },
+            { id: 2, name: 'إدخال النتائج' },
+            { id: 3, name: 'تقييم النتائج' },
+            { id: 4, name: 'إنشاء التقارير' },
+            { id: 5, name: 'إدارة المعايير' },
+            { id: 6, name: 'إدارة المستخدمين' },
+            { id: 7, name: 'إدارة المواد الكيميائية' },
+            { id: 8, name: 'عرض السجلات' },
+            { id: 9, name: 'تصدير البيانات' }
+        ];
+
+        let filteredUsers = [...userData];
+        let editingUserId = null;
+
+        // Status mapping
+        const statusMap = {
+            'active': { text: 'نشط', class: 'bg-green-100 text-green-800' },
+            'suspended': { text: 'معلق', class: 'bg-red-100 text-red-800' },
+            'pending': { text: 'في الانتظار', class: 'bg-yellow-100 text-yellow-800' }
+        };
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderUsersTable();
+            populatePermissions();
+            
+            // Add event listeners for search and filter
+            document.getElementById('searchUsers').addEventListener('input', filterUsers);
+            document.getElementById('filterRole').addEventListener('change', filterUsers);
+        });
+
+        // Render users table
+        function renderUsersTable() {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+
+            filteredUsers.forEach(user => {
+                const status = statusMap[user.status];
+                const row = `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-primary-light rounded-full flex items-center justify-center ml-3">
+                                    <span class="text-white font-medium">${user.name.charAt(0)}</span>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-medium text-gray-900">${user.name}</div>
+                                    <div class="text-sm text-gray-500">${user.phone || 'غير محدد'}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${user.role_name}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${user.email}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${user.last_login}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full ${status.class}">${status.text}</span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <div class="flex space-x-2 space-x-reverse">
+                                <button onclick="editUser(${user.id})" class="text-primary hover:text-primary-light">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button onclick="toggleUserStatus(${user.id})" class="text-warning hover:text-yellow-600">
+                                    <i class="fas fa-${user.status === 'active' ? 'pause' : 'play'}"></i>
+                                </button>
+                                <button onclick="deleteUser(${user.id})" class="text-danger hover:text-red-600">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                                <button onclick="resetPassword(${user.id})" class="text-secondary hover:text-green-600">
+                                    <i class="fas fa-key"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // Filter users
+        function filterUsers() {
+            const searchTerm = document.getElementById('searchUsers').value.toLowerCase();
+            const roleFilter = document.getElementById('filterRole').value;
+
+            filteredUsers = userData.filter(user => {
+                const matchesSearch = user.name.toLowerCase().includes(searchTerm) || 
+                                    user.email.toLowerCase().includes(searchTerm);
+                const matchesRole = !roleFilter || user.role_id.toString() === roleFilter;
+                
+                return matchesSearch && matchesRole;
+            });
+
+            renderUsersTable();
+        }
+
+        // Populate permissions checkboxes
+        function populatePermissions() {
+            const permissionsList = document.getElementById('permissionsList');
+            permissionsList.innerHTML = '';
+
+            permissions.forEach(permission => {
+                const checkbox = `
+                    <label class="flex items-center">
+                        <input type="checkbox" name="permissions[]" value="${permission.id}"
+                            class="rounded border-gray-300 text-primary focus:ring-primary">
+                        <span class="mr-2 text-sm text-gray-700">${permission.name}</span>
+                    </label>
+                `;
+                permissionsList.innerHTML += checkbox;
+            });
+        }
+
+        // Open user modal
+        function openUserModal(userId = null) {
+            editingUserId = userId;
+            const modal = document.getElementById('userModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const form = document.getElementById('userForm');
+            
+            if (userId) {
+                modalTitle.textContent = 'تعديل المستخدم';
+                const user = userData.find(u => u.id === userId);
+                if (user) {
+                    document.getElementById('userName').value = user.name;
+                    document.getElementById('userEmail').value = user.email;
+                    document.getElementById('userRole').value = user.role_id;
+                    document.getElementById('userPhone').value = user.phone || '';
+                }
+                // Hide password fields for editing
+                document.getElementById('passwordField').style.display = 'none';
+                document.getElementById('confirmPasswordField').style.display = 'none';
+            } else {
+                modalTitle.textContent = 'إضافة مستخدم جديد';
+                form.reset();
+                // Show password fields for new user
+                document.getElementById('passwordField').style.display = 'block';
+                document.getElementById('confirmPasswordField').style.display = 'block';
+            }
+            
+            modal.classList.add('show');
+        }
+
+        // Close user modal
+        function closeUserModal() {
+            const modal = document.getElementById('userModal');
+            modal.classList.remove('show');
+            editingUserId = null;
+        }
+
+        // Edit user
+        function editUser(userId) {
+            openUserModal(userId);
+        }
+
+        // Toggle user status
+        function toggleUserStatus(userId) {
+            const user = userData.find(u => u.id === userId);
+            if (user) {
+                user.status = user.status === 'active' ? 'suspended' : 'active';
+                renderUsersTable();
+                alert(`تم ${user.status === 'active' ? 'تفعيل' : 'تعليق'} المستخدم بنجاح`);
+            }
+        }
+
+        // Delete user
+        function deleteUser(userId) {
+            if (confirm('هل أنت متأكد من حذف هذا المستخدم؟')) {
+                const index = userData.findIndex(u => u.id === userId);
+                if (index > -1) {
+                    userData.splice(index, 1);
+                    filteredUsers = [...userData];
+                    renderUsersTable();
+                    alert('تم حذف المستخدم بنجاح');
+                }
+            }
+        }
+
+        // Reset password
+        function resetPassword(userId) {
+            if (confirm('هل أنت متأكد من إعادة تعيين كلمة المرور؟')) {
+                alert('تم إرسال كلمة مرور جديدة إلى البريد الإلكتروني للمستخدم');
+            }
+        }
+
+        // Manage roles
+        function manageRoles() {
+            alert('صفحة إدارة الأدوار والصلاحيات (سيتم تطويرها لاحقاً)');
+        }
+
+        // Form submission
+        document.getElementById('userForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const userData = Object.fromEntries(formData);
+            
+            // Validate passwords for new users
+            if (!editingUserId) {
+                if (userData.password !== userData.confirm_password) {
+                    alert('كلمات المرور غير متطابقة');
+                    return;
+                }
+            }
+            
+            // Collect selected permissions
+            const selectedPermissions = Array.from(document.querySelectorAll('input[name="permissions[]"]:checked'))
+                .map(cb => parseInt(cb.value));
+            
+            userData.permissions = selectedPermissions;
+            
+            console.log('User data to save:', userData);
+            
+            if (editingUserId) {
+                alert('تم تحديث المستخدم بنجاح');
+            } else {
+                alert('تم إضافة المستخدم بنجاح');
+            }
+            
+            closeUserModal();
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('userModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeUserModal();
+            }
+        });
+    </script>
+</body>
+</html>
+

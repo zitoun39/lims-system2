@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل عينة جديدة - نظام LIMS مختبر تحاليل المياه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',
+                        'primary-light': '#3b82f6',
+                        'secondary': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444',
+                        'gray-light': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        .form-section {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 right-0 z-50 w-64 bg-primary shadow-lg sidebar-transition">
+        <!-- Logo -->
+        <div class="flex items-center justify-center h-16 bg-primary-light">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fas fa-flask text-white text-2xl"></i>
+                <span class="text-white text-xl font-bold">نظام LIMS</span>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-8">
+            <div class="px-4">
+                <ul class="space-y-2">
+                    <!-- Dashboard -->
+                    <li>
+                        <a href="../dashboard.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tachometer-alt ml-3"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+
+                    <!-- Sample Management -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            إدارة العينات
+                        </div>
+                    </li>
+                    <li>
+                        <a href="sample_form_enhanced.html" class="flex items-center px-4 py-3 text-white bg-primary-light rounded-lg">
+                            <i class="fas fa-plus-circle ml-3"></i>
+                            <span>تسجيل عينة جديدة</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="sample_list_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-list ml-3"></i>
+                            <span>قائمة العينات</span>
+                        </a>
+                    </li>
+
+                    <!-- Analysis -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التحاليل والنتائج
+                        </div>
+                    </li>
+                    <li>
+                        <a href="result_entry_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-keyboard ml-3"></i>
+                            <span>إدخال النتائج</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="evaluation_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-chart-line ml-3"></i>
+                            <span>تقييم النتائج</span>
+                        </a>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التقارير والمعايير
+                        </div>
+                    </li>
+                    <li>
+                        <a href="report_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-alt ml-3"></i>
+                            <span>التقارير</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standards_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cog ml-3"></i>
+                            <span>إعداد المعايير</span>
+                        </a>
+                    </li>
+
+                    <!-- Administration -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            الإدارة
+                        </div>
+                    </li>
+                    <li>
+                        <a href="users_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-users ml-3"></i>
+                            <span>إدارة المستخدمين</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chemical_management_enhanced.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-vial ml-3"></i>
+                            <span>إدارة المواد الكيميائية</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- User Info -->
+        <div class="absolute bottom-0 w-full p-4 bg-primary-light">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-primary"></i>
+                </div>
+                <div class="mr-3">
+                    <div class="text-white text-sm font-medium">د. أحمد محمد</div>
+                    <div class="text-blue-200 text-xs">مدير المختبر</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800 mr-4">تسجيل عينة جديدة</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="text-gray-500 hover:text-gray-700 relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -left-1 bg-danger text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center text-gray-700 hover:text-gray-900">
+                            <span class="ml-2">د. أحمد محمد</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Form Content -->
+        <main class="p-6">
+            <form id="sampleForm" class="space-y-6">
+                <!-- Sample Basic Information -->
+                <div class="bg-white rounded-lg shadow-md p-6 form-section">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-info-circle text-primary ml-2"></i>
+                        معلومات العينة الأساسية
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Sample Code -->
+                        <div>
+                            <label for="sampleCode" class="block text-sm font-medium text-gray-700 mb-2">
+                                رقم العينة <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="sampleCode" name="code" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                placeholder="WS-2024-001">
+                        </div>
+
+                        <!-- Sample Type -->
+                        <div>
+                            <label for="sampleType" class="block text-sm font-medium text-gray-700 mb-2">
+                                نوع العينة <span class="text-red-500">*</span>
+                            </label>
+                            <select id="sampleType" name="sample_type_id" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">اختر نوع العينة</option>
+                                <option value="1">مياه شرب</option>
+                                <option value="2">مياه صرف</option>
+                                <option value="3">مياه جوفية</option>
+                                <option value="4">مياه سطحية</option>
+                                <option value="5">مياه بحر</option>
+                                <option value="6">مياه صناعية</option>
+                            </select>
+                        </div>
+
+                        <!-- Source -->
+                        <div>
+                            <label for="source" class="block text-sm font-medium text-gray-700 mb-2">
+                                مصدر العينة <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="source" name="source" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                                placeholder="محطة المياه الرئيسية">
+                        </div>
+
+                        <!-- Status -->
+                        <div>
+                            <label for="status" class="block text-sm font-medium text-gray-700 mb-2">
+                                حالة العينة <span class="text-red-500">*</span>
+                            </label>
+                            <select id="status" name="status" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">اختر الحالة</option>
+                                <option value="pending">في الانتظار</option>
+                                <option value="in_progress">قيد التحليل</option>
+                                <option value="completed">مكتملة</option>
+                                <option value="rejected">مرفوضة</option>
+                            </select>
+                        </div>
+
+                        <!-- Date Collected -->
+                        <div>
+                            <label for="dateCollected" class="block text-sm font-medium text-gray-700 mb-2">
+                                تاريخ جمع العينة <span class="text-red-500">*</span>
+                            </label>
+                            <input type="date" id="dateCollected" name="date_collected" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+
+                        <!-- Date Received -->
+                        <div>
+                            <label for="dateReceived" class="block text-sm font-medium text-gray-700 mb-2">
+                                تاريخ استلام العينة <span class="text-red-500">*</span>
+                            </label>
+                            <input type="date" id="dateReceived" name="date_received" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+
+                        <!-- Collected By -->
+                        <div>
+                            <label for="collectedBy" class="block text-sm font-medium text-gray-700 mb-2">
+                                جامع العينة <span class="text-red-500">*</span>
+                            </label>
+                            <select id="collectedBy" name="collected_by" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">اختر جامع العينة</option>
+                                <option value="1">د. أحمد محمد</option>
+                                <option value="2">م. سارة أحمد</option>
+                                <option value="3">أ. محمد علي</option>
+                                <option value="4">د. فاطمة حسن</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Information -->
+                <div class="bg-white rounded-lg shadow-md p-6 form-section">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-map-marker-alt text-primary ml-2"></i>
+                        معلومات الموقع
+                    </h3>
+                    
+                    <div>
+                        <label for="location" class="block text-sm font-medium text-gray-700 mb-2">
+                            وصف الموقع التفصيلي
+                        </label>
+                        <textarea id="location" name="location" rows="4"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                            placeholder="أدخل وصف تفصيلي لموقع جمع العينة، بما في ذلك الإحداثيات إن أمكن..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Analysis Request -->
+                <div class="bg-white rounded-lg shadow-md p-6 form-section">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-microscope text-primary ml-2"></i>
+                        طلب التحاليل
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Analysis Type -->
+                        <div>
+                            <label for="analysisType" class="block text-sm font-medium text-gray-700 mb-2">
+                                نوع التحليل المطلوب <span class="text-red-500">*</span>
+                            </label>
+                            <select id="analysisType" name="analysis_type" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">اختر نوع التحليل</option>
+                                <option value="physical">التحاليل الفيزيائية</option>
+                                <option value="chemical">التحاليل الكيميائية</option>
+                                <option value="biological">التحاليل البيولوجية</option>
+                                <option value="microbiological">التحاليل الميكروبيولوجية</option>
+                                <option value="complete">تحليل شامل</option>
+                            </select>
+                        </div>
+
+                        <!-- Performed By -->
+                        <div>
+                            <label for="performedBy" class="block text-sm font-medium text-gray-700 mb-2">
+                                المحلل المسؤول <span class="text-red-500">*</span>
+                            </label>
+                            <select id="performedBy" name="performed_by" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option value="">اختر المحلل</option>
+                                <option value="1">د. أحمد محمد</option>
+                                <option value="2">م. سارة أحمد</option>
+                                <option value="3">أ. محمد علي</option>
+                                <option value="4">د. فاطمة حسن</option>
+                            </select>
+                        </div>
+
+                        <!-- Date Requested -->
+                        <div>
+                            <label for="dateRequested" class="block text-sm font-medium text-gray-700 mb-2">
+                                تاريخ طلب التحليل <span class="text-red-500">*</span>
+                            </label>
+                            <input type="date" id="dateRequested" name="date_requested" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Notes -->
+                <div class="bg-white rounded-lg shadow-md p-6 form-section">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-sticky-note text-primary ml-2"></i>
+                        ملاحظات إضافية
+                    </h3>
+                    
+                    <div>
+                        <label for="notes" class="block text-sm font-medium text-gray-700 mb-2">
+                            ملاحظات خاصة بالعينة
+                        </label>
+                        <textarea id="notes" name="notes" rows="4"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                            placeholder="أدخل أي ملاحظات خاصة بالعينة أو ظروف جمعها..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end space-x-4 space-x-reverse">
+                    <button type="button" onclick="resetForm()"
+                        class="px-6 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors duration-200">
+                        <i class="fas fa-undo ml-2"></i>
+                        إعادة تعيين
+                    </button>
+                    <button type="submit"
+                        class="px-6 py-2 bg-primary text-white rounded-md hover:bg-primary-light focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors duration-200">
+                        <i class="fas fa-save ml-2"></i>
+                        حفظ العينة
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script>
+        // Set current date as default
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateReceived').value = today;
+            document.getElementById('dateRequested').value = today;
+        });
+
+        // Form submission handler
+        document.getElementById('sampleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const sampleData = Object.fromEntries(formData);
+            
+            // Simulate saving (in real implementation, this would send to backend)
+            console.log('Sample data to save:', sampleData);
+            
+            // Show success message
+            alert('تم حفظ العينة بنجاح! رقم العينة: ' + sampleData.code);
+            
+            // Optionally redirect to sample list
+            // window.location.href = 'sample_list_enhanced.html';
+        });
+
+        // Reset form function
+        function resetForm() {
+            document.getElementById('sampleForm').reset();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateReceived').value = today;
+            document.getElementById('dateRequested').value = today;
+        }
+
+        // Auto-generate sample code
+        document.getElementById('sampleType').addEventListener('change', function() {
+            const sampleCode = document.getElementById('sampleCode');
+            if (!sampleCode.value) {
+                const year = new Date().getFullYear();
+                const month = String(new Date().getMonth() + 1).padStart(2, '0');
+                const day = String(new Date().getDate()).padStart(2, '0');
+                const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+                sampleCode.value = `WS-${year}${month}${day}-${random}`;
+            }
+        });
+    </script>
+</body>
+</html>
+

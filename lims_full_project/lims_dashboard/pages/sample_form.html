@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل عينة مياه - نظام LIMS مختبر تحاليل المياه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',
+                        'primary-light': '#3b82f6',
+                        'secondary': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444',
+                        'gray-light': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hidden-field {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 right-0 z-50 w-64 bg-primary shadow-lg sidebar-transition">
+        <!-- Logo -->
+        <div class="flex items-center justify-center h-16 bg-primary-light">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fas fa-flask text-white text-2xl"></i>
+                <span class="text-white text-xl font-bold">نظام LIMS</span>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-8">
+            <div class="px-4">
+                <ul class="space-y-2">
+                    <!-- Dashboard -->
+                    <li>
+                        <a href="../dashboard.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tachometer-alt ml-3"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+
+                    <!-- Sample Management -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            إدارة العينات
+                        </div>
+                    </li>
+                    <li>
+                        <a href="sample_form.html" class="flex items-center px-4 py-3 text-white bg-primary-light rounded-lg">
+                            <i class="fas fa-plus-circle ml-3"></i>
+                            <span>تسجيل عينة جديدة</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="sample_list.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-list ml-3"></i>
+                            <span>قائمة العينات</span>
+                        </a>
+                    </li>
+
+                    <!-- Analysis -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التحاليل والنتائج
+                        </div>
+                    </li>
+                    <li>
+                        <a href="result_entry.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-keyboard ml-3"></i>
+                            <span>إدخال النتائج</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="evaluation.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-chart-line ml-3"></i>
+                            <span>تقييم النتائج</span>
+                        </a>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التقارير والمعايير
+                        </div>
+                    </li>
+                    <li>
+                        <a href="report.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-alt ml-3"></i>
+                            <span>التقارير</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standards.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cog ml-3"></i>
+                            <span>إعداد المعايير</span>
+                        </a>
+                    </li>
+
+                    <!-- Administration -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            الإدارة
+                        </div>
+                    </li>
+                    <li>
+                        <a href="users.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-users ml-3"></i>
+                            <span>إدارة المستخدمين</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chemicals.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-vial ml-3"></i>
+                            <span>إدارة المواد الكيميائية</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- User Info -->
+        <div class="absolute bottom-0 w-full p-4 bg-primary-light">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-primary"></i>
+                </div>
+                <div class="mr-3">
+                    <div class="text-white text-sm font-medium">د. أحمد محمد</div>
+                    <div class="text-blue-200 text-xs">مدير المختبر</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800 mr-4">📥 تسجيل عينة مياه</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="text-gray-500 hover:text-gray-700 relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -left-1 bg-danger text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center text-gray-700 hover:text-gray-900">
+                            <span class="ml-2">د. أحمد محمد</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-6">
+            <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-6 fade-in">
+                <form id="sampleForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- رمز العينة -->
+                    <div>
+                        <label for="sampleCode" class="block text-sm font-medium text-gray-700 mb-2">
+                            رمز العينة <span class="text-red-500">*</span>
+                        </label>
+                        <input id="sampleCode" name="sample_code" type="text" readonly
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 focus:outline-none">
+                        <p class="text-xs text-gray-500 mt-1">يتم توليد الرمز تلقائياً حسب نوع العينة</p>
+                    </div>
+
+                    <!-- نوع العينة -->
+                    <div>
+                        <label for="sampleType" class="block text-sm font-medium text-gray-700 mb-2">
+                            نوع العينة <span class="text-red-500">*</span>
+                        </label>
+                        <select id="sampleType" name="sample_type_id" onchange="handleSampleTypeChange()" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="" disabled selected>اختر نوع العينة</option>
+                        </select>
+                    </div>
+
+                    <!-- نوع المياه -->
+                    <div>
+                        <label for="waterType" class="block text-sm font-medium text-gray-700 mb-2">
+                            نوع المياه <span class="text-red-500">*</span>
+                        </label>
+                        <select id="waterType" name="water_type_id" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="" disabled selected>اختر نوع المياه</option>
+                        </select>
+                    </div>
+
+                    <!-- تاريخ جمع العينة -->
+                    <div>
+                        <label for="collectionDate" class="block text-sm font-medium text-gray-700 mb-2">
+                            تاريخ جمع العينة <span class="text-red-500">*</span>
+                        </label>
+                        <input id="collectionDate" name="date_collected" type="date" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+
+                    <!-- وقت أخذ العينة -->
+                    <div>
+                        <label for="collectionTime" class="block text-sm font-medium text-gray-700 mb-2">
+                            وقت أخذ العينة <span class="text-red-500">*</span>
+                        </label>
+                        <input id="collectionTime" name="collection_time" type="time" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+
+                    <!-- تاريخ استلام العينة -->
+                    <div>
+                        <label for="receivedDate" class="block text-sm font-medium text-gray-700 mb-2">
+                            تاريخ استلام العينة <span class="text-red-500">*</span>
+                        </label>
+                        <input id="receivedDate" name="date_received" type="date" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+
+                    <!-- جامع العينة -->
+                    <div>
+                        <label for="collector" class="block text-sm font-medium text-gray-700 mb-2">
+                            جامع العينة <span class="text-red-500">*</span>
+                        </label>
+                        <select id="collector" name="collected_by" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">اختر العامل</option>
+                        </select>
+                    </div>
+
+                    <!-- معلومات الموقع -->
+                    <div class="md:col-span-2">
+                        <label for="location" class="block text-sm font-medium text-gray-700 mb-2">
+                            معلومات الموقع
+                        </label>
+                        <textarea id="location" name="location" rows="3"
+                            placeholder="أدخل وصف تفصيلي لموقع جمع العينة..."
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                    </div>
+
+                    <!-- نوع التحليل المطلوب -->
+                    <div>
+                        <label for="testType" class="block text-sm font-medium text-gray-700 mb-2">
+                            نوع التحليل المطلوب <span class="text-red-500">*</span>
+                        </label>
+                        <select id="testType" name="test_type" onchange="toggleCustomTests(this.value)" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">اختر نوع التحليل</option>
+                            <option value="complete">تحاليل كلية</option>
+                            <option value="partial">تحاليل جزئية</option>
+                            <option value="bacteriological">تحاليل بكتريولوجية</option>
+                            <option value="custom">مخصص</option>
+                        </select>
+                    </div>
+
+                    <!-- المحلل المسؤول -->
+                    <div>
+                        <label for="analyst" class="block text-sm font-medium text-gray-700 mb-2">
+                            المحلل المسؤول <span class="text-red-500">*</span>
+                        </label>
+                        <select id="analyst" name="analyst_id" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="">اختر المحلل</option>
+                        </select>
+                    </div>
+
+                    <!-- تاريخ طلب التحليل -->
+                    <div>
+                        <label for="analysisRequestDate" class="block text-sm font-medium text-gray-700 mb-2">
+                            تاريخ طلب التحليل <span class="text-red-500">*</span>
+                        </label>
+                        <input id="analysisRequestDate" name="analysis_request_date" type="date" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    </div>
+
+                    <!-- الأولوية -->
+                    <div>
+                        <label for="priority" class="block text-sm font-medium text-gray-700 mb-2">
+                            الأولوية
+                        </label>
+                        <select id="priority" name="priority"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option value="normal">عادية</option>
+                            <option value="high">عالية</option>
+                            <option value="urgent">عاجلة</option>
+                        </select>
+                    </div>
+
+                    <!-- ملاحظات إضافية -->
+                    <div class="md:col-span-2">
+                        <label for="notes" class="block text-sm font-medium text-gray-700 mb-2">
+                            ملاحظات إضافية
+                        </label>
+                        <textarea id="notes" name="notes" rows="3"
+                            placeholder="أدخل أي ملاحظات إضافية..."
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                    </div>
+
+                    <!-- قسم التحاليل المخصصة (مخفي افتراضيا) -->
+                    <div id="customTestsSection" class="md:col-span-2 hidden-field">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">التحاليل المخصصة</h3>
+                        <div id="customTestsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <!-- Physical Tests -->
+                            <div class="border rounded-lg p-4">
+                                <h4 class="font-medium text-gray-700 mb-3">التحاليل الفيزيائية</h4>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="temperature" class="ml-2">
+                                        <span class="text-sm">درجة الحرارة</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="turbidity" class="ml-2">
+                                        <span class="text-sm">العكارة</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="color" class="ml-2">
+                                        <span class="text-sm">اللون</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="odor" class="ml-2">
+                                        <span class="text-sm">الرائحة</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="taste" class="ml-2">
+                                        <span class="text-sm">الطعم</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Chemical Tests -->
+                            <div class="border rounded-lg p-4">
+                                <h4 class="font-medium text-gray-700 mb-3">التحاليل الكيميائية</h4>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="ph" class="ml-2">
+                                        <span class="text-sm">الأس الهيدروجيني (pH)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="conductivity" class="ml-2">
+                                        <span class="text-sm">التوصيل الكهربائي</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="tds" class="ml-2">
+                                        <span class="text-sm">المواد الصلبة الذائبة</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="hardness" class="ml-2">
+                                        <span class="text-sm">العسر الكلي</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="alkalinity" class="ml-2">
+                                        <span class="text-sm">القلوية</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="chloride" class="ml-2">
+                                        <span class="text-sm">الكلوريد</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="sulfate" class="ml-2">
+                                        <span class="text-sm">الكبريتات</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="nitrate" class="ml-2">
+                                        <span class="text-sm">النترات</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="nitrite" class="ml-2">
+                                        <span class="text-sm">النتريت</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="ammonia" class="ml-2">
+                                        <span class="text-sm">الأمونيا</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="iron" class="ml-2">
+                                        <span class="text-sm">الحديد</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="manganese" class="ml-2">
+                                        <span class="text-sm">المنجنيز</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="fluoride" class="ml-2">
+                                        <span class="text-sm">الفلوريد</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="residual_chlorine" class="ml-2">
+                                        <span class="text-sm">الكلور المتبقي</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Bacteriological Tests -->
+                            <div class="border rounded-lg p-4">
+                                <h4 class="font-medium text-gray-700 mb-3">التحاليل البكتريولوجية</h4>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="total_coliform" class="ml-2">
+                                        <span class="text-sm">البكتيريا القولونية الكلية</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="fecal_coliform" class="ml-2">
+                                        <span class="text-sm">البكتيريا القولونية البرازية</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="e_coli" class="ml-2">
+                                        <span class="text-sm">الإشريكية القولونية</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="custom_tests[]" value="total_bacteria" class="ml-2">
+                                        <span class="text-sm">العدد الكلي للبكتيريا</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="md:col-span-2 flex justify-end space-x-4 space-x-reverse pt-6">
+                        <button type="button" onclick="resetForm()" 
+                            class="px-6 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            إعادة تعيين
+                        </button>
+                        <button type="button" onclick="saveDraft()" 
+                            class="px-6 py-2 bg-warning text-white rounded-md hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-warning focus:ring-offset-2">
+                            حفظ مسودة
+                        </button>
+                        <button type="submit" 
+                            class="px-6 py-2 bg-primary text-white rounded-md hover:bg-primary-light focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                            حفظ العينة
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="messageContainer" class="fixed top-4 left-4 z-50"></div>
+
+    <script>
+        // Initialize form when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSampleTypes();
+            loadWaterTypes();
+            loadUsers();
+            setDefaultDates();
+        });
+
+        // Load sample types from API
+        async function loadSampleTypes() {
+            try {
+                const response = await fetch('../backend/get_sample_types.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const sampleTypeSelect = document.getElementById('sampleType');
+                    sampleTypeSelect.innerHTML = '<option value="" disabled selected>اختر نوع العينة</option>';
+                    
+                    data.data.forEach(type => {
+                        const option = document.createElement('option');
+                        option.value = type.id;
+                        option.textContent = type.name;
+                        sampleTypeSelect.appendChild(option);
+                    });
+                } else {
+                    showMessage('خطأ في تحميل أنواع العينات', 'error');
+                }
+            } catch (error) {
+                console.error('Error loading sample types:', error);
+                showMessage('خطأ في الاتصال بالخادم', 'error');
+            }
+        }
+
+        // Load water types from API
+        async function loadWaterTypes() {
+            try {
+                const response = await fetch('../backend/get_water_types.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const waterTypeSelect = document.getElementById('waterType');
+                    waterTypeSelect.innerHTML = '<option value="" disabled selected>اختر نوع المياه</option>';
+                    
+                    data.data.forEach(type => {
+                        const option = document.createElement('option');
+                        option.value = type.id;
+                        option.textContent = type.name;
+                        waterTypeSelect.appendChild(option);
+                    });
+                } else {
+                    showMessage('خطأ في تحميل أنواع المياه', 'error');
+                }
+            } catch (error) {
+                console.error('Error loading water types:', error);
+                showMessage('خطأ في الاتصال بالخادم', 'error');
+            }
+        }
+
+        // Load users for collector and analyst dropdowns
+        async function loadUsers() {
+            try {
+                const response = await fetch('../backend/get_users.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const collectorSelect = document.getElementById('collector');
+                    const analystSelect = document.getElementById('analyst');
+                    
+                    // Clear existing options
+                    collectorSelect.innerHTML = '<option value="">اختر العامل</option>';
+                    analystSelect.innerHTML = '<option value="">اختر المحلل</option>';
+                    
+                    data.data.forEach(user => {
+                        // Add to collector dropdown
+                        const collectorOption = document.createElement('option');
+                        collectorOption.value = user.id;
+                        collectorOption.textContent = user.name;
+                        collectorSelect.appendChild(collectorOption);
+                        
+                        // Add to analyst dropdown
+                        const analystOption = document.createElement('option');
+                        analystOption.value = user.id;
+                        analystOption.textContent = user.name;
+                        analystSelect.appendChild(analystOption);
+                    });
+                } else {
+                    showMessage('خطأ في تحميل قائمة المستخدمين', 'error');
+                }
+            } catch (error) {
+                console.error('Error loading users:', error);
+                showMessage('خطأ في الاتصال بالخادم', 'error');
+            }
+        }
+
+        // Handle sample type change
+        async function handleSampleTypeChange() {
+            const sampleTypeId = document.getElementById('sampleType').value;
+            
+            if (sampleTypeId) {
+                // Generate sample code
+                await generateSampleCode(sampleTypeId);
+            } else {
+                document.getElementById('sampleCode').value = '';
+            }
+        }
+
+        // Generate sample code based on sample type
+        async function generateSampleCode(sampleTypeId) {
+            try {
+                const response = await fetch(`../backend/generate_sample_code.php?sample_type_id=${sampleTypeId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('sampleCode').value = data.code;
+                } else {
+                    document.getElementById('sampleCode').value = 'Error Generating Code';
+                    showMessage('خطأ في توليد رمز العينة', 'error');
+                }
+            } catch (error) {
+                console.error('Error generating sample code:', error);
+                document.getElementById('sampleCode').value = 'Error Generating Code';
+                showMessage('خطأ في الاتصال بالخادم', 'error');
+            }
+        }
+
+        // Toggle custom tests section
+        function toggleCustomTests(testType) {
+            const customTestsSection = document.getElementById('customTestsSection');
+            
+            if (testType === 'custom') {
+                customTestsSection.classList.remove('hidden-field');
+            } else {
+                customTestsSection.classList.add('hidden-field');
+            }
+        }
+
+        // Set default dates
+        function setDefaultDates() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('collectionDate').value = today;
+            document.getElementById('receivedDate').value = today;
+            document.getElementById('analysisRequestDate').value = today;
+        }
+
+        // Form submission
+        document.getElementById('sampleForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const jsonData = {};
+            
+            // Convert FormData to JSON
+            for (let [key, value] of formData.entries()) {
+                jsonData[key] = value;
+            }
+            
+            // Add custom tests if selected
+            const customTests = [];
+            document.querySelectorAll('input[name="custom_tests[]"]:checked').forEach(checkbox => {
+                customTests.push(checkbox.value);
+            });
+            
+            if (customTests.length > 0) {
+                jsonData['custom_tests'] = customTests;
+            }
+            
+            try {
+                const response = await fetch('../backend/add_sample.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(jsonData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showMessage('تم حفظ العينة بنجاح', 'success');
+                    resetForm();
+                } else {
+                    showMessage(data.message || 'خطأ في حفظ العينة', 'error');
+                }
+            } catch (error) {
+                console.error('Error saving sample:', error);
+                showMessage('خطأ في الاتصال بالخادم', 'error');
+            }
+        });
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('sampleForm').reset();
+            document.getElementById('customTestsSection').classList.add('hidden-field');
+            setDefaultDates();
+            document.getElementById('sampleCode').value = '';
+        }
+
+        // Save draft (placeholder function)
+        function saveDraft() {
+            showMessage('تم حفظ المسودة', 'info');
+        }
+
+        // Show message function
+        function showMessage(message, type) {
+            const messageContainer = document.getElementById('messageContainer');
+            const messageDiv = document.createElement('div');
+            
+            let bgColor = 'bg-blue-500';
+            if (type === 'success') bgColor = 'bg-green-500';
+            if (type === 'error') bgColor = 'bg-red-500';
+            if (type === 'warning') bgColor = 'bg-yellow-500';
+            
+            messageDiv.className = `${bgColor} text-white px-6 py-3 rounded-lg shadow-lg mb-4`;
+            messageDiv.textContent = message;
+            
+            messageContainer.appendChild(messageDiv);
+            
+            // Remove message after 5 seconds
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 5000);
+        }
+
+        // Sidebar toggle for mobile
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        });
+    </script>
+</body>
+</html>
+

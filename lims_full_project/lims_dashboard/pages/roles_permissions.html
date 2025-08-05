@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الصلاحيات - نظام LIMS مختبر تحاليل المياه</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e3a8a',
+                        'primary-light': '#3b82f6',
+                        'secondary': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444',
+                        'gray-light': '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal {
+            transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+        }
+        .modal.hidden { opacity: 0; visibility: hidden; }
+        .modal.visible { opacity: 1; visibility: visible; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 right-0 z-50 w-64 bg-primary shadow-lg sidebar-transition">
+        <!-- Logo -->
+        <div class="flex items-center justify-center h-16 bg-primary-light">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <i class="fas fa-flask text-white text-2xl"></i>
+                <span class="text-white text-xl font-bold">نظام LIMS</span>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="mt-8">
+            <div class="px-4">
+                <ul class="space-y-2">
+                    <!-- Dashboard -->
+                    <li>
+                        <a href="../dashboard.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tachometer-alt ml-3"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+
+                    <!-- Sample Management -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            إدارة العينات
+                        </div>
+                    </li>
+                    <li>
+                        <a href="sample_form.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-plus-circle ml-3"></i>
+                            <span>تسجيل عينة جديدة</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="sample_list.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-list ml-3"></i>
+                            <span>قائمة العينات</span>
+                        </a>
+                    </li>
+
+                    <!-- Analysis -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التحاليل والنتائج
+                        </div>
+                    </li>
+                    <li>
+                        <a href="result_entry.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-keyboard ml-3"></i>
+                            <span>إدخال النتائج</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="evaluation.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-chart-line ml-3"></i>
+                            <span>تقييم النتائج</span>
+                        </a>
+                    </li>
+
+                    <!-- Reports -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            التقارير والمعايير
+                        </div>
+                    </li>
+                    <li>
+                        <a href="report.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-file-alt ml-3"></i>
+                            <span>التقارير</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="standards.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cog ml-3"></i>
+                            <span>إعداد المعايير</span>
+                        </a>
+                    </li>
+
+                    <!-- Administration -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            الإدارة
+                        </div>
+                    </li>
+                    <li>
+                        <a href="users.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-users ml-3"></i>
+                            <span>إدارة المستخدمين</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="chemicals.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-vial ml-3"></i>
+                            <span>إدارة المواد الكيميائية</span>
+                        </a>
+                    </li>
+
+                    <!-- Secondary Pages -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            صفحات إضافية
+                        </div>
+                    </li>
+                    <li>
+                        <a href="water_types.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-tint ml-3"></i>
+                            <span>إعداد أنواع المياه</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="audit_log.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-history ml-3"></i>
+                            <span>سجل العمليات</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="settings.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-cogs ml-3"></i>
+                            <span>إعدادات النظام</span>
+                        </a>
+                    </li>
+
+                    <!-- Advanced Admin Pages -->
+                    <li class="mt-6">
+                        <div class="px-4 py-2 text-blue-200 text-sm font-semibold uppercase tracking-wider">
+                            صفحات إدارية متقدمة
+                        </div>
+                    </li>
+                    <li>
+                        <a href="roles_permissions.html" class="flex items-center px-4 py-3 text-white bg-primary-light rounded-lg">
+                            <i class="fas fa-user-shield ml-3"></i>
+                            <span>إدارة الصلاحيات</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="consumption.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-chart-pie ml-3"></i>
+                            <span>استهلاك المواد</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="review_results.html" class="flex items-center px-4 py-3 text-blue-100 hover:bg-primary-light hover:text-white rounded-lg transition-colors duration-200">
+                            <i class="fas fa-clipboard-check ml-3"></i>
+                            <span>مراجعة النتائج</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- User Info -->
+        <div class="absolute bottom-0 w-full p-4 bg-primary-light">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                    <i class="fas fa-user text-primary"></i>
+                </div>
+                <div class="mr-3">
+                    <div class="text-white text-sm font-medium">د. أحمد محمد</div>
+                    <div class="text-blue-200 text-xs">مدير المختبر</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="lg:hidden text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-800 mr-4">إدارة الصلاحيات</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <!-- Notifications -->
+                    <div class="relative">
+                        <button class="text-gray-500 hover:text-gray-700 relative">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="absolute -top-1 -left-1 bg-danger text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center text-gray-700 hover:text-gray-900">
+                            <span class="ml-2">د. أحمد محمد</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="p-6">
+            <!-- Roles Management Section -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6 fade-in">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                        <i class="fas fa-user-tag text-primary ml-2"></i>
+                        قائمة الأدوار
+                    </h3>
+                    <button onclick="openAddRoleModal()"
+                        class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-light transition-colors duration-200">
+                        <i class="fas fa-plus ml-2"></i>
+                        إضافة دور جديد
+                    </button>
+                </div>
+
+                <!-- Roles Table -->
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الاسم</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الوصف</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">عدد المستخدمين</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200" id="rolesTableBody">
+                            <!-- Role rows will be populated here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center mt-4">
+                    <nav class="relative z-0 inline-flex shadow-sm -space-x-px" aria-label="Pagination">
+                        <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                            <span class="sr-only">Previous</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="#" aria-current="page" class="z-10 bg-primary-light border-primary text-white relative inline-flex items-center px-4 py-2 text-sm font-medium">
+                            1
+                        </a>
+                        <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            2
+                        </a>
+                        <a href="#" class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            3
+                        </a>
+                        <a href="#" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                            <span class="sr-only">Next</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Permissions Configuration Section -->
+            <div class="bg-white rounded-lg shadow-md p-6 fade-in">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-lock text-primary ml-2"></i>
+                    تكوين الصلاحيات للدور: <span id="selectedRoleName" class="text-primary">المدير</span>
+                </h3>
+                
+                <div class="mb-4">
+                    <label for="roleSelect" class="block text-sm font-medium text-gray-700 mb-2">اختر الدور</label>
+                    <select id="roleSelect" onchange="loadRolePermissions()"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <!-- Options will be populated by JavaScript -->
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Module: Dashboard -->
+                    <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                        <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                            <i class="fas fa-tachometer-alt ml-2 text-blue-500"></i>
+                            لوحة التحكم
+                        </h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="dashboard" data-permission="view">
+                                <span class="mr-2 text-sm text-gray-700">عرض لوحة التحكم</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Module: Sample Management -->
+                    <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                        <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                            <i class="fas fa-vial ml-2 text-green-500"></i>
+                            إدارة العينات
+                        </h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="samples" data-permission="view">
+                                <span class="mr-2 text-sm text-gray-700">عرض قائمة العينات</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="samples" data-permission="add">
+                                <span class="mr-2 text-sm text-gray-700">تسجيل عينة جديدة</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="samples" data-permission="edit">
+                                <span class="mr-2 text-sm text-gray-700">تعديل العينات</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="samples" data-permission="delete">
+                                <span class="mr-2 text-sm text-gray-700">حذف العينات</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Module: Analysis & Results -->
+                    <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                        <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                            <i class="fas fa-flask ml-2 text-purple-500"></i>
+                            التحاليل والنتائج
+                        </h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="analysis" data-permission="view_results">
+                                <span class="mr-2 text-sm text-gray-700">عرض النتائج</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="analysis" data-permission="enter_results">
+                                <span class="mr-2 text-sm text-gray-700">إدخال النتائج</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="analysis" data-permission="evaluate_results">
+                                <span class="mr-2 text-sm text-gray-700">تقييم النتائج</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="analysis" data-permission="review_approve">
+                                <span class="mr-2 text-sm text-gray-700">مراجعة واعتماد النتائج</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Module: Reports & Standards -->
+                    <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                        <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                            <i class="fas fa-file-alt ml-2 text-orange-500"></i>
+                            التقارير والمعايير
+                        </h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="reports" data-permission="view">
+                                <span class="mr-2 text-sm text-gray-700">عرض التقارير</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="reports" data-permission="generate">
+                                <span class="mr-2 text-sm text-gray-700">توليد التقارير</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="standards" data-permission="manage">
+                                <span class="mr-2 text-sm text-gray-700">إدارة المعايير</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Module: Administration -->
+                    <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
+                        <h4 class="font-semibold text-gray-800 mb-3 flex items-center">
+                            <i class="fas fa-users-cog ml-2 text-red-500"></i>
+                            الإدارة
+                        </h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="admin" data-permission="manage_users">
+                                <span class="mr-2 text-sm text-gray-700">إدارة المستخدمين</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="admin" data-permission="manage_chemicals">
+                                <span class="mr-2 text-sm text-gray-700">إدارة المواد الكيميائية</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="admin" data-permission="manage_water_types">
+                                <span class="mr-2 text-sm text-gray-700">إدارة أنواع المياه</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="admin" data-permission="view_audit_log">
+                                <span class="mr-2 text-sm text-gray-700">عرض سجل العمليات</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="admin" data-permission="system_settings">
+                                <span class="mr-2 text-sm text-gray-700">إعدادات النظام</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="admin" data-permission="manage_roles_permissions">
+                                <span class="mr-2 text-sm text-gray-700">إدارة الأدوار والصلاحيات</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox text-primary rounded" data-module="admin" data-permission="view_consumption">
+                                <span class="mr-2 text-sm text-gray-700">عرض استهلاك المواد</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 text-left">
+                    <button onclick="savePermissions()"
+                        class="bg-primary text-white px-6 py-3 rounded-md hover:bg-primary-light transition-colors duration-200">
+                        <i class="fas fa-save ml-2"></i>
+                        حفظ الصلاحيات
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Role Modal -->
+    <div id="roleModal" class="modal fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md mx-auto fade-in">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4" id="roleModalTitle">إضافة دور جديد</h3>
+            <form id="roleForm">
+                <input type="hidden" id="roleId">
+                <div class="mb-4">
+                    <label for="roleName" class="block text-sm font-medium text-gray-700 mb-2">اسم الدور</label>
+                    <input type="text" id="roleName" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label for="roleDescription" class="block text-sm font-medium text-gray-700 mb-2">الوصف</label>
+                    <textarea id="roleDescription" rows="3"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                </div>
+                <div class="flex justify-end space-x-4 space-x-reverse">
+                    <button type="button" onclick="closeRoleModal()"
+                        class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 transition-colors duration-200">
+                        إلغاء
+                    </button>
+                    <button type="submit"
+                        class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-light transition-colors duration-200">
+                        حفظ الدور
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let roles = [
+            { id: 1, name: 'مدير النظام', description: 'يملك صلاحيات كاملة على النظام', userCount: 1, permissions: { dashboard: ['view'], samples: ['view', 'add', 'edit', 'delete'], analysis: ['view_results', 'enter_results', 'evaluate_results', 'review_approve'], reports: ['view', 'generate'], standards: ['manage'], admin: ['manage_users', 'manage_chemicals', 'manage_water_types', 'view_audit_log', 'system_settings', 'manage_roles_permissions', 'view_consumption'] } },
+            { id: 2, name: 'رئيس المخبر', description: 'مسؤول عن الإشراف العام على المختبر', userCount: 0, permissions: { dashboard: ['view'], samples: ['view'], analysis: ['view_results', 'evaluate_results', 'review_approve'], reports: ['view', 'generate'], standards: ['view'], admin: ['view_audit_log', 'view_consumption'] } },
+            { id: 3, name: 'رئيس مصلحة التحاليل البكتريولوجية', description: 'مسؤول عن قسم التحاليل البكتريولوجية', userCount: 0, permissions: { dashboard: ['view'], samples: ['view', 'add'], analysis: ['view_results', 'enter_results', 'evaluate_results'], reports: ['view'], standards: ['view'] } },
+            { id: 4, name: 'رئيس مصلحة التحاليل الفيزيوكيميائية', description: 'مسؤول عن قسم التحاليل الفيزيوكيميائية', userCount: 0, permissions: { dashboard: ['view'], samples: ['view', 'add'], analysis: ['view_results', 'enter_results', 'evaluate_results'], reports: ['view'], standards: ['view'] } },
+            { id: 5, name: 'كيميائي', description: 'يقوم بإجراء التحاليل الكيميائية', userCount: 0, permissions: { dashboard: ['view'], samples: ['view'], analysis: ['view_results', 'enter_results'], reports: ['view'] } },
+            { id: 6, name: 'بيولوجي', description: 'يقوم بإجراء التحاليل البكتريولوجية', userCount: 0, permissions: { dashboard: ['view'], samples: ['view'], analysis: ['view_results', 'enter_results'], reports: ['view'] } },
+            { id: 7, name: 'جامع عينات', description: 'مسؤول عن جمع العينات', userCount: 0, permissions: { dashboard: ['view'], samples: ['view', 'add'] } }
+        ];
+
+        let currentSelectedRoleId = 1; // Default to Manager
+
+        const allPermissions = {
+            dashboard: ['view'],
+            samples: ['view', 'add', 'edit', 'delete'],
+            analysis: ['view_results', 'enter_results', 'evaluate_results', 'review_approve'],
+            reports: ['view', 'generate'],
+            standards: ['manage'],
+            admin: ['manage_users', 'manage_chemicals', 'manage_water_types', 'view_audit_log', 'system_settings', 'manage_roles_permissions', 'view_consumption']
+        };
+
+        function renderRoles() {
+            const tbody = document.getElementById('rolesTableBody');
+            tbody.innerHTML = '';
+            roles.forEach(role => {
+                const row = `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${role.name}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${role.description}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${role.userCount}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                            <button onclick="editRole(${role.id})" class="text-primary hover:text-primary-light ml-2">
+                                <i class="fas fa-edit"></i> تعديل
+                            </button>
+                            <button onclick="deleteRole(${role.id})" class="text-danger hover:text-red-700">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+
+            const roleSelect = document.getElementById('roleSelect');
+            roleSelect.innerHTML = '';
+            roles.forEach(role => {
+                const option = document.createElement('option');
+                option.value = role.id;
+                option.textContent = role.name;
+                roleSelect.appendChild(option);
+            });
+            roleSelect.value = currentSelectedRoleId;
+            loadRolePermissions();
+        }
+
+        function openAddRoleModal() {
+            document.getElementById('roleModalTitle').textContent = 'إضافة دور جديد';
+            document.getElementById('roleId').value = '';
+            document.getElementById('roleForm').reset();
+            document.getElementById('roleModal').classList.remove('hidden');
+            document.getElementById('roleModal').classList.add('visible');
+        }
+
+        function closeRoleModal() {
+            document.getElementById('roleModal').classList.remove('visible');
+            document.getElementById('roleModal').classList.add('hidden');
+        }
+
+        function editRole(id) {
+            const role = roles.find(r => r.id === id);
+            if (role) {
+                document.getElementById('roleModalTitle').textContent = 'تعديل دور';
+                document.getElementById('roleId').value = role.id;
+                document.getElementById('roleName').value = role.name;
+                document.getElementById('roleDescription').value = role.description;
+                document.getElementById('roleModal').classList.remove('hidden');
+                document.getElementById('roleModal').classList.add('visible');
+            }
+        }
+
+        document.getElementById('roleForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const roleId = document.getElementById('roleId').value;
+            const name = document.getElementById('roleName').value;
+            const description = document.getElementById('roleDescription').value;
+
+            if (roleId) {
+                // Edit existing role
+                const roleIndex = roles.findIndex(r => r.id == roleId);
+                if (roleIndex !== -1) {
+                    roles[roleIndex] = { ...roles[roleIndex], name, description };
+                }
+            } else {
+                // Add new role
+                const newId = roles.length > 0 ? Math.max(...roles.map(r => r.id)) + 1 : 1;
+                roles.push({ id: newId, name, description, userCount: 0, permissions: {} });
+            }
+            renderRoles();
+            closeRoleModal();
+        });
+
+        function deleteRole(id) {
+            if (confirm('هل أنت متأكد أنك تريد حذف هذا الدور؟')) {
+                roles = roles.filter(role => role.id !== id);
+                renderRoles();
+            }
+        }
+
+        function loadRolePermissions() {
+            currentSelectedRoleId = parseInt(document.getElementById('roleSelect').value);
+            const selectedRole = roles.find(r => r.id === currentSelectedRoleId);
+            document.getElementById('selectedRoleName').textContent = selectedRole ? selectedRole.name : '';
+
+            // Reset all checkboxes
+            document.querySelectorAll('.form-checkbox').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+
+            // Set permissions for the selected role
+            if (selectedRole && selectedRole.permissions) {
+                for (const module in selectedRole.permissions) {
+                    selectedRole.permissions[module].forEach(permission => {
+                        const checkbox = document.querySelector(`input[data-module="${module}"][data-permission="${permission}"]`);
+                        if (checkbox) {
+                            checkbox.checked = true;
+                        }
+                    });
+                }
+            }
+        }
+
+        function savePermissions() {
+            const selectedRole = roles.find(r => r.id === currentSelectedRoleId);
+            if (!selectedRole) return;
+
+            const newPermissions = {};
+            document.querySelectorAll('.form-checkbox').forEach(checkbox => {
+                if (checkbox.checked) {
+                    const module = checkbox.dataset.module;
+                    const permission = checkbox.dataset.permission;
+                    if (!newPermissions[module]) {
+                        newPermissions[module] = [];
+                    }
+                    newPermissions[module].push(permission);
+                }
+            });
+            selectedRole.permissions = newPermissions;
+            alert('تم حفظ الصلاحيات بنجاح!');
+            console.log('Updated permissions for ' + selectedRole.name + ':', selectedRole.permissions);
+        }
+
+        // Initial render
+        document.addEventListener('DOMContentLoaded', renderRoles);
+
+        // Sidebar toggle for mobile
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        });
+    </script>
+</body>
+</html>
+
